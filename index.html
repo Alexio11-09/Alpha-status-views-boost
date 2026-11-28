@@ -39,11 +39,14 @@ footer{border-top:1px solid var(--border);padding:28px 0;text-align:center;color
 .admin-table th{color:var(--muted);font-weight:600}
 .trend-up{color:#a8ffbd}
 @media(max-width:750px){.admin-insights{grid-template-columns:repeat(2,1fr)}.insight-card strong{font-size:20px}.admin-section{padding:15px}}
+
+.admin-section input,.admin-section textarea{color:#fff}.admin-section input[type=checkbox]{accent-color:var(--red)}.admin-section button{font-size:10px}.admin-section .admin-table{min-width:520px}
 </style></head><body>
 <canvas id="particles"></canvas>
 <header><div class="container nav"><div class="logo">ALPHA <span>STATUS BOOST</span></div><div class="status" id="publicStatus"><span class="status-dot"></span>Registration Open</div>
 <nav class="nav-tabs" id="navTabs"><button class="tab-btn active" id="publicTab">PUBLIC</button><button class="tab-btn" id="adminTab">𖤐 ADMIN PANEL</button><button class="tab-btn" id="logoutTab">LOG OUT</button></nav></div></header>
 <main id="publicView">
+<div class="container" id="publicAnnouncement" style="display:none;padding-top:18px"><div class="notice"><strong id="announcementTitle"></strong><div id="announcementBody"></div></div></div>
 <section class="hero"><div class="container hero-content"><div class="badge">THE ALPHA COMMUNITY</div><h1>CONNECT.<br><span class="highlight">GROW TOGETHER.</span></h1><p>Join the Alpha Status Boost community. Register your WhatsApp details and connect with other members who choose to participate.</p><div class="hero-buttons"><a href="#register" class="btn btn-primary">REGISTER NOW</a><a href="#progress" class="btn btn-secondary">VIEW PROGRESS</a></div></div></section>
 <section id="progress"><div class="container"><h2 class="section-title">COMMUNITY PROGRESS</h2><p class="section-subtitle">Our first milestone: 200 registered members.</p><div class="progress-card"><div class="progress-heading">THE ROAD TO 200</div><div class="stats"><div class="stat"><strong id="registeredCount">...</strong><span>REGISTERED</span></div><div class="stat"><strong id="remainingCount">...</strong><span>REMAINING</span></div><div class="stat"><strong id="targetCount">200</strong><span>TARGET</span></div></div><div class="progress-track"><div class="progress-fill" id="progressFill"></div></div><div class="progress-label" id="progressLabel">Loading community progress...</div><div class="counter-note">Live registration count</div></div></div></section>
 <section id="about"><div class="container"><h2 class="section-title">HOW IT WORKS</h2><p class="section-subtitle">A simple community registration process.</p><div class="cards"><div class="card"><div class="card-icon">📝</div><h3>01. Register</h3><p>Enter your WhatsApp display name and international phone number.</p></div><div class="card"><div class="card-icon">🌍</div><h3>02. Connect</h3><p>Become part of a community of people who choose to connect and support one another.</p></div><div class="card"><div class="card-icon">📱</div><h3>03. Participate</h3><p>Participate in community activities according to your preferences.</p></div></div></div></section>
@@ -51,6 +54,8 @@ footer{border-top:1px solid var(--border);padding:28px 0;text-align:center;color
 <form id="registrationForm">
 <div class="form-group"><label for="displayName">WhatsApp Display Name</label><input type="text" id="displayName" placeholder="Enter your WhatsApp name" minlength="2" maxlength="40" required></div>
 <div class="form-group"><label for="email">Email Address (Optional)</label><input type="email" id="email" placeholder="Enter your email address" autocomplete="email"><span class="hint">You can leave this field empty.</span></div>
+<div class="form-group"><label for="referralCode">Referral Code (Optional)</label><input type="text" id="referralCode" maxlength="16" placeholder="Enter a referral code if you have one"></div>
+<div class="form-group" style="position:absolute;left:-10000px" aria-hidden="true"><label for="website">Leave this field empty</label><input type="text" id="website" tabindex="-1" autocomplete="off"></div>
 <div class="form-group"><label for="phone">WhatsApp Phone Number</label><input type="tel" id="phone" placeholder="Enter your phone number" autocomplete="tel" required><span class="hint" id="countryHint">Detecting your country...</span></div>
 <div class="checkbox-group"><input type="checkbox" id="registrationConsent" required><label for="registrationConsent">I have read the contact-list notice above and agree to the use and sharing of my name and phone number as described.</label></div>
 <div class="notice" style="margin:12px 0 18px"><strong>CONTACT LIST NOTICE:</strong> By submitting this registration, you agree that your WhatsApp display name and phone number will be added to the Alpha Status Network contact list. The admin may export this list as a VCF contact file and share it with network members.</div>
@@ -80,8 +85,20 @@ footer{border-top:1px solid var(--border);padding:28px 0;text-align:center;color
 </div>
 <div class="admin-section"><h3>VISITORS & REGISTRATIONS · LAST 30 DAYS</h3><div id="trafficChart" class="chart-bars"><span class="small-note">Loading chart…</span></div><p class="small-note" style="margin-top:14px">Bars show daily visitors. Registration totals are shown in the activity table below.</p></div>
 <div class="admin-section"><h3>RECENT REGISTRATIONS</h3><div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>MEMBER</th><th>DATE</th></tr></thead><tbody id="recentRegistrations"><tr><td colspan="2">Loading…</td></tr></tbody></table></div></div>
-<div class="admin-actions"><button class="btn btn-secondary" id="refreshAdmin">↻ REFRESH INSIGHTS</button><button class="btn btn-primary" id="downloadVcf">↓ DOWNLOAD APPROVED CONTACTS</button></div>
-<p class="small-note" style="margin-top:14px">Visitor analytics use random browser identifiers and session counts. They do not collect visitor names, phone numbers, email addresses, or IP addresses. Contact exports include only members who explicitly agreed to contact sharing.</p>
+<div class="admin-actions"><button class="btn btn-secondary" id="refreshAdmin">↻ REFRESH INSIGHTS</button><button class="btn btn-primary" id="downloadVcf">↓ DOWNLOAD CONTACTS</button></div>
+<div class="admin-section"><h3>MEMBER MANAGEMENT</h3>
+<div style="display:flex;gap:9px;flex-wrap:wrap;margin-bottom:14px"><input id="memberSearch" type="text" placeholder="Search name or phone" style="flex:1;min-width:180px"><button class="btn btn-secondary" id="searchMembers">SEARCH</button><button class="btn btn-secondary" id="clearMemberSearch">CLEAR</button></div>
+<div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>NAME</th><th>PHONE</th><th>JOINED</th><th>REFERRAL</th></tr></thead><tbody id="memberRows"><tr><td colspan="4">Search members to view results.</td></tr></tbody></table></div>
+<div class="admin-actions"><button class="btn btn-secondary" id="membersPrev">← PREVIOUS</button><button class="btn btn-secondary" id="membersNext">NEXT →</button><button class="btn btn-secondary" id="exportBackup">↓ BACKUP MEMBERS (JSON)</button></div><p class="small-note" id="memberPageNote">Member records are private and visible only to the authorised admin.</p></div>
+<div class="admin-section"><h3>REFERRAL LEADERBOARD</h3><div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>REFERRER</th><th>CODE</th><th>INVITES</th></tr></thead><tbody id="referralRows"><tr><td colspan="3">Loading…</td></tr></tbody></table></div></div>
+<div class="admin-section"><h3>WEBSITE CONTROLS</h3><p class="small-note">Control registration availability and the public milestone target.</p>
+<div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:14px 0"><label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="registrationOpen"> Registrations are open</label><label>Member target <input id="memberTarget" type="number" min="1" max="1000000" value="200" style="width:110px"></label><button class="btn btn-primary" id="saveSettings">SAVE SETTINGS</button></div>
+<div class="form-group"><label for="announcementHeading">Announcement title</label><input id="announcementHeading" type="text" maxlength="80" placeholder="Announcement title"></div>
+<div class="form-group"><label for="announcementText">Announcement message</label><textarea id="announcementText" rows="3" maxlength="600" placeholder="Write a short announcement" style="width:100%;padding:13px;background:#0006;border:1px solid var(--border);border-radius:8px;color:white;font:14px Inter"></textarea></div>
+<div style="display:flex;gap:10px;flex-wrap:wrap"><label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="announcementActive"> Show announcement publicly</label><button class="btn btn-primary" id="saveAnnouncement">PUBLISH ANNOUNCEMENT</button></div></div>
+<div class="admin-section"><h3>ADMIN ACTIVITY LOG</h3><div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>ACTION</th><th>DETAIL</th><th>TIME</th></tr></thead><tbody id="activityRows"><tr><td colspan="3">Loading…</td></tr></tbody></table></div></div>
+
+<p class="small-note" style="margin-top:14px">Visitor analytics use random browser identifiers and session counts. They do not collect visitor names, phone numbers, email addresses, or IP addresses. Contact exports include members who agreed to the contact-list notice during registration.</p>
 <div class="admin-message" id="adminMessage" role="status"></div></div>
 </div></section>
 <footer><div class="container">Powered by <strong>ALPHA</strong><br>ALPHA STATUS BOOST © 2026. All rights reserved.</div></footer>
@@ -96,6 +113,7 @@ const SUPABASE_KEY="sb_publishable_jJqVPXMctpTwqrX2OEPTxw_zZuXkPu5";
 const ADMIN_EMAIL="alexiomhungu9@gmail.com";
 const ADMIN_UID="68c2a548-b92b-406f-ae9a-4ae556c048af";
 const MEMBER_TARGET=200;
+let currentMemberTarget=MEMBER_TARGET;
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
 const $=id=>document.getElementById(id);
 const publicView=$("publicView"),adminView=$("adminView"),navTabs=$("navTabs");
@@ -152,13 +170,16 @@ async function updateMemberCount(){
  try{
   const {data,error}=await db.rpc("get_member_count");if(error)throw error;
   const total=Number(data);if(!Number.isFinite(total))throw Error("Invalid count");
-  const pct=Math.min(100,total/MEMBER_TARGET*100);
-  $("registeredCount").textContent=total;$("remainingCount").textContent=Math.max(0,MEMBER_TARGET-total);
+  const pct=Math.min(100,total/currentMemberTarget*100);
+  $("registeredCount").textContent=total;$("remainingCount").textContent=Math.max(0,currentMemberTarget-total);
+  $("targetCount").textContent=currentMemberTarget;
   $("progressFill").style.width=pct+"%";
-  $("progressLabel").textContent=total>=MEMBER_TARGET?"Our first 200-member milestone has been reached!":pct.toFixed(1)+"% of our first target completed";
+  $("progressLabel").textContent=total>=currentMemberTarget?`Our ${currentMemberTarget}-member milestone has been reached!`:pct.toFixed(1)+`% of our ${currentMemberTarget}-member target completed`;
  }catch(e){console.error(e);$("registeredCount").textContent="—";$("remainingCount").textContent="—";$("progressLabel").textContent="Unable to load the member count. Please refresh.";}
 }
 updateMemberCount();
+loadPublicAnnouncement();
+(async()=>{try{const {data,error}=await db.rpc("get_public_site_config");if(error)throw error;const open=!!data.registration_open;const target=Number(data.member_target)||MEMBER_TARGET;currentMemberTarget=target;$("targetCount").textContent=target;await updateMemberCount();const submit=$("submitBtn");if(!open){submit.disabled=true;submit.textContent="REGISTRATION CLOSED";$("publicStatus").innerHTML='<span class="status-dot" style="background:#ff244c"></span>Registration Closed';$("progressLabel").textContent="Registrations are currently closed.";}else{$("publicStatus").innerHTML='<span class="status-dot"></span>Registration Open';}}catch(e){console.warn("Site settings unavailable",e)}})();
 
 // International number picker
 const phoneInput=$("phone"),countryHint=$("countryHint");
@@ -182,9 +203,11 @@ $("registrationForm").addEventListener("submit",async e=>{
  if(!$("registrationConsent").checked)return showMessage("Please agree to the registration terms.","error");
  $("submitBtn").disabled=true;$("submitBtn").textContent="REGISTERING...";$("message").style.display="none";$("groupInvite").style.display="none";
  try{
-  const {error}=await db.from("members").insert([{display_name:name,email:email||null,phone:iti.getNumber(),contact_sharing:true}]);
-  if(error){console.error(error);showMessage(error.code==="23505"?"This phone number is already registered.":"Registration failed. Please try again later.","error");return;}
-  showMessage("✓ Registration successfully submitted! Welcome to Alpha Status Boost.","success");
+  if($("website").value.trim())return;
+  const visitorId=getVisitorId();
+  const {data:referralResult,error}=await db.rpc("register_member",{p_display_name:name,p_email:email||null,p_phone:iti.getNumber(),p_referral_code:$("referralCode").value.trim().toUpperCase()||null,p_visitor_id:visitorId,p_consent:true,p_website:$("website").value||""});
+  if(error){console.error(error);showMessage(error.code==="23505"?"This phone number is already registered.":(error.message||"Registration failed. Please try again later."),"error");return;}
+  showMessage("✓ Registration successfully submitted! Your referral code: "+(referralResult||"pending")+". Welcome to Alpha Status Boost.","success");
   $("groupInvite").style.display="block";$("registrationForm").reset();await updateMemberCount();
   $("groupInvite").scrollIntoView({behavior:"smooth",block:"center"});
  }catch(err){console.error(err);showMessage("Something went wrong. Check your internet connection and try again.","error");}
@@ -238,6 +261,7 @@ async function loadAdminData(){
   $("registrations7").textContent=Number(d.registrations_7d??0).toLocaleString();
   $("registrations30").textContent=Number(d.registrations_30d??0).toLocaleString();
   renderTrafficChart(d.daily_visitors||[]);
+  await Promise.all([loadAdminMembers(),loadReferralBoard(),loadSiteControls(),loadActivityLog()]);
   const rows=Array.isArray(d.recent_registrations)?d.recent_registrations:[];
   $("recentRegistrations").innerHTML=rows.length?rows.map(r=>`<tr><td>${safeText(r.display_name)}</td><td>${r.created_at?new Date(r.created_at).toLocaleString():"—"}</td></tr>`).join(""):'<tr><td colspan="2">No registrations yet.</td></tr>';
  }catch(err){
@@ -248,14 +272,70 @@ async function loadAdminData(){
   if(/session|authorized|not authorized/i.test(err.message||"")){await db.auth.signOut();navTabs.style.display="none";showLogin();}
  }
 }
+
+// Persistent anonymous browser identifier for privacy-friendly visit counting and basic rate limiting.
+function getVisitorId(){
+ let id=localStorage.getItem("alpha_visitor_id");
+ if(!id){id=makeId();localStorage.setItem("alpha_visitor_id",id);}
+ return id;
+}
+async function loadSiteControls(){
+ const {data,error}=await db.rpc("get_public_site_config");
+ if(error)throw error;
+ $("registrationOpen").checked=!!data.registration_open;
+ $("memberTarget").value=Number(data.member_target)||200;
+ const a=data.announcement;
+ $("announcementActive").checked=!!a?.active;
+ $("announcementHeading").value=a?.title||"";
+ $("announcementText").value=a?.body||"";
+}
+let memberOffset=0;const memberLimit=20;
+async function loadAdminMembers(){
+ const q=$("memberSearch").value.trim();
+ const {data,error}=await db.rpc("admin_search_members",{p_search:q,p_limit:memberLimit,p_offset:memberOffset});
+ if(error)throw error;
+ const rows=Array.isArray(data)?data:[];
+ $("memberRows").innerHTML=rows.length?rows.map(m=>`<tr><td>${safeText(m.display_name)}</td><td>${safeText(m.phone)}</td><td>${m.created_at?new Date(m.created_at).toLocaleDateString():"—"}</td><td>${safeText(m.referral_code||"—")}</td></tr>`).join(""):'<tr><td colspan="4">No matching members.</td></tr>';
+ $("memberPageNote").textContent=`Showing ${rows.length} member(s), starting at ${memberOffset+1}.`;
+}
+async function loadReferralBoard(){
+ const {data,error}=await db.rpc("get_admin_referral_leaderboard");
+ if(error)throw error;
+ const rows=Array.isArray(data)?data:[];
+ $("referralRows").innerHTML=rows.length?rows.map(r=>`<tr><td>${safeText(r.display_name)}</td><td>${safeText(r.referral_code)}</td><td>${Number(r.referrals||0)}</td></tr>`).join(""):'<tr><td colspan="3">No referrals yet.</td></tr>';
+}
+async function loadActivityLog(){
+ const {data,error}=await db.rpc("get_admin_activity_log");
+ if(error)throw error;
+ const rows=Array.isArray(data)?data:[];
+ $("activityRows").innerHTML=rows.length?rows.map(r=>`<tr><td>${safeText(r.action)}</td><td>${safeText(r.details||"")}</td><td>${r.created_at?new Date(r.created_at).toLocaleString():"—"}</td></tr>`).join(""):'<tr><td colspan="3">No admin activity yet.</td></tr>';
+}
+$("searchMembers").addEventListener("click",async()=>{memberOffset=0;try{await loadAdminMembers()}catch(e){adminMessage("adminMessage",e.message,"error")}});
+$("clearMemberSearch").addEventListener("click",async()=>{$("memberSearch").value="";memberOffset=0;try{await loadAdminMembers()}catch(e){adminMessage("adminMessage",e.message,"error")}});
+$("membersPrev").addEventListener("click",async()=>{memberOffset=Math.max(0,memberOffset-memberLimit);try{await loadAdminMembers()}catch(e){adminMessage("adminMessage",e.message,"error")}});
+$("membersNext").addEventListener("click",async()=>{memberOffset+=memberLimit;try{await loadAdminMembers()}catch(e){adminMessage("adminMessage",e.message,"error")}});
+$("saveSettings").addEventListener("click",async()=>{
+ try{const {error}=await db.rpc("admin_update_site_settings",{p_registration_open:$("registrationOpen").checked,p_member_target:Number($("memberTarget").value)||200});if(error)throw error;adminMessage("adminMessage","Website settings saved.","success");await updateMemberCount();}catch(e){adminMessage("adminMessage",e.message,"error")}
+});
+$("saveAnnouncement").addEventListener("click",async()=>{
+ try{const {error}=await db.rpc("admin_publish_announcement",{p_title:$("announcementHeading").value.trim(),p_body:$("announcementText").value.trim(),p_active:$("announcementActive").checked});if(error)throw error;adminMessage("adminMessage","Announcement updated.","success");await loadPublicAnnouncement();}catch(e){adminMessage("adminMessage",e.message,"error")}
+});
+$("exportBackup").addEventListener("click",async()=>{
+ try{const {data,error}=await db.rpc("get_admin_backup");if(error)throw error;const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="ALPHA_STATUS_BOOST_BACKUP_"+new Date().toISOString().slice(0,10)+".json";a.click();URL.revokeObjectURL(url);adminMessage("adminMessage","Private member backup downloaded.","success");}catch(e){adminMessage("adminMessage",e.message,"error")}
+});
+async function loadPublicAnnouncement(){
+ try{const {data,error}=await db.rpc("get_public_announcement");if(error)throw error;const a=data?.[0];if(a){$("announcementTitle").textContent=a.title;$("announcementBody").textContent=a.body;$("publicAnnouncement").style.display="block";}else $("publicAnnouncement").style.display="none";}catch(e){console.warn("Announcement unavailable",e)}
+}
+loadPublicAnnouncement();
 $("refreshAdmin").addEventListener("click",loadAdminData);
 function vcfEscape(s){return String(s??"").replace(/\\/g,"\\\\").replace(/\n/g,"\\n").replace(/,/g,"\\,").replace(/;/g,"\\;");}
-$("downloadVcf").addEventListener("click",()=>{
+$("downloadVcf").addEventListener("click",async()=>{
  if(!approvedContacts.length)return adminMessage("adminMessage","There are no approved contacts to export yet.","error");
  const content=approvedContacts.map(m=>{const name=vcfEscape("𖤐 "+(m.display_name||"Alpha Member"));const phone=String(m.phone||"").replace(/[^\d+]/g,"");return ["BEGIN:VCARD","VERSION:3.0","N:"+name+";;;;","FN:"+name,"TEL;TYPE=CELL:"+phone,"END:VCARD"].join("\r\n");}).join("\r\n")+"\r\n";
  const blob=new Blob([content],{type:"text/vcard;charset=utf-8"}),url=URL.createObjectURL(blob),a=document.createElement("a");
  a.href=url;a.download="ALPHA_STATUS_NETWORK.vcf";document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
- adminMessage("adminMessage","Contact file downloaded. It contains only members who agreed to contact sharing.","success");
+ try{await db.rpc("log_admin_event",{p_action:"Downloaded VCF contacts",p_details:`Exported ${approvedContacts.length} consented contacts`});}catch(e){console.warn("Could not log VCF export",e);}
+ adminMessage("adminMessage","Contact file downloaded. It contains members who agreed to the contact-list notice.","success");
 });
 
 // Animated particle background
