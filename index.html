@@ -52,11 +52,11 @@ footer{border-top:1px solid var(--border);padding:28px 0;text-align:center;color
 <div class="form-group"><label for="displayName">WhatsApp Display Name</label><input type="text" id="displayName" placeholder="Enter your WhatsApp name" minlength="2" maxlength="40" required></div>
 <div class="form-group"><label for="email">Email Address (Optional)</label><input type="email" id="email" placeholder="Enter your email address" autocomplete="email"><span class="hint">You can leave this field empty.</span></div>
 <div class="form-group"><label for="phone">WhatsApp Phone Number</label><input type="tel" id="phone" placeholder="Enter your phone number" autocomplete="tel" required><span class="hint" id="countryHint">Detecting your country...</span></div>
-<div class="checkbox-group"><input type="checkbox" id="registrationConsent" required><label for="registrationConsent">I agree to submit my display name and phone number for registration in the Alpha Status Boost community.</label></div>
-<div class="checkbox-group"><input type="checkbox" id="sharingConsent"><label for="sharingConsent">I separately agree to allow my phone number to be shared with approved community members. This is optional.</label></div>
+<div class="checkbox-group"><input type="checkbox" id="registrationConsent" required><label for="registrationConsent">I have read the contact-list notice above and agree to the use and sharing of my name and phone number as described.</label></div>
+<div class="notice" style="margin:12px 0 18px"><strong>CONTACT LIST NOTICE:</strong> By submitting this registration, you agree that your WhatsApp display name and phone number will be added to the Alpha Status Network contact list. The admin may export this list as a VCF contact file and share it with network members.</div>
 <button type="submit" class="submit-btn" id="submitBtn">REGISTER NOW</button><div id="message" role="status" aria-live="polite"></div></form>
 <div class="group-invite" id="groupInvite"><h3>🎉 WELCOME TO ALPHA!</h3><p>Your registration was successful. You're invited to join ALPHA STATUS NETWORK and connect with the community.</p><a href="https://chat.whatsapp.com/ITUYXhR5j2VFnhpVgXrkXE" target="_blank" rel="noopener noreferrer" class="join-group-btn">JOIN ALPHA STATUS NETWORK →</a></div>
-<div class="notice"><strong>PRIVACY NOTICE:</strong> Your number and email are not publicly displayed by this registration page. Contact sharing is optional and requires your permission.<br><br>Your email is optional. Only submit it if you want to.<br><br>Registering does not guarantee WhatsApp status views. WhatsApp privacy settings and contact requirements still apply.</div>
+<div class="notice"><strong>PRIVACY NOTICE:</strong> Your phone number is not displayed publicly on this website. If you register and agree to the notice above, your name and number are included in the admin contact export, which may be shared with Alpha Status Network members. Your email is optional and is not included in the VCF export.<br><br>Registering does not guarantee WhatsApp status views. WhatsApp privacy settings and contact requirements still apply.</div>
 </div></div></section></main>
 
 <section id="adminView"><div class="container admin-wrap"><h2 class="section-title">ALPHA ADMIN PANEL</h2><p class="section-subtitle">Private community management dashboard.</p>
@@ -64,7 +64,7 @@ footer{border-top:1px solid var(--border);padding:28px 0;text-align:center;color
 <div class="admin-box" id="adminDashboard" style="display:none">
 <div class="admin-grid">
 <div class="admin-stat"><strong id="adminTotal">—</strong><span>TOTAL REGISTERED MEMBERS</span></div>
-<div class="admin-stat"><strong id="adminApproved">—</strong><span>CONTACT-SHARING OPT-INS</span></div>
+<div class="admin-stat"><strong id="adminApproved">—</strong><span>CONTACTS AVAILABLE IN VCF</span></div>
 </div>
 <h3 style="font:600 15px Orbitron;margin:25px 0 12px">TRAFFIC INSIGHTS</h3>
 <div class="admin-insights">
@@ -182,7 +182,7 @@ $("registrationForm").addEventListener("submit",async e=>{
  if(!$("registrationConsent").checked)return showMessage("Please agree to the registration terms.","error");
  $("submitBtn").disabled=true;$("submitBtn").textContent="REGISTERING...";$("message").style.display="none";$("groupInvite").style.display="none";
  try{
-  const {error}=await db.from("members").insert([{display_name:name,email:email||null,phone:iti.getNumber(),contact_sharing:$("sharingConsent").checked}]);
+  const {error}=await db.from("members").insert([{display_name:name,email:email||null,phone:iti.getNumber(),contact_sharing:true}]);
   if(error){console.error(error);showMessage(error.code==="23505"?"This phone number is already registered.":"Registration failed. Please try again later.","error");return;}
   showMessage("✓ Registration successfully submitted! Welcome to Alpha Status Boost.","success");
   $("groupInvite").style.display="block";$("registrationForm").reset();await updateMemberCount();
@@ -205,7 +205,7 @@ $("adminLoginForm").addEventListener("submit",async e=>{
  finally{$("loginBtn").disabled=false;$("loginBtn").textContent="TRUST THIS BROWSER";$("adminPassword").value="";}
 });
 
-// This RPC checks auth.uid() against public.admin_users and returns opted-in contacts only.
+// This RPC checks auth.uid() against public.admin_users and returns contacts whose registration included contact-list agreement.
 let approvedContacts=[];
 function renderTrafficChart(days){
  const el=$("trafficChart");if(!Array.isArray(days)||!days.length){el.innerHTML='<span class="small-note">No traffic data yet.</span>';return;}
