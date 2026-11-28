@@ -43,7 +43,7 @@ footer{border-top:1px solid var(--border);padding:28px 0;text-align:center;color
 </div></div></section></main>
 
 <section id="adminView"><div class="container admin-wrap"><h2 class="section-title">ALPHA ADMIN PANEL</h2><p class="section-subtitle">Private community management dashboard.</p>
-<div class="admin-box" id="loginBox" style="display:none"><h3 style="font:700 18px Orbitron;margin-bottom:10px">ADMIN LOGIN</h3><p class="small-note" style="margin-bottom:20px">Sign in with your authorized admin account.</p><form id="adminLoginForm"><div class="form-group"><label for="adminEmail">Admin email</label><input type="email" id="adminEmail" autocomplete="username" required></div><div class="form-group"><label for="adminPassword">Password</label><input type="password" id="adminPassword" autocomplete="current-password" required></div><button class="submit-btn" id="loginBtn">SIGN IN</button></form><div class="admin-message" id="loginMessage" role="status"></div></div>
+<div class="admin-box" id="loginBox" style="display:none"><h3 style="font:700 18px Orbitron;margin-bottom:10px">ONE-TIME BROWSER VERIFICATION</h3><p class="small-note" style="margin-bottom:20px">Verify this browser once. Your secure admin session will be remembered here, including after refresh. Other browsers will only see the public page.</p><form id="adminLoginForm"><div class="form-group"><label for="adminEmail">Admin email</label><input type="email" id="adminEmail" autocomplete="username" required></div><div class="form-group"><label for="adminPassword">Password</label><input type="password" id="adminPassword" autocomplete="current-password" required></div><button class="submit-btn" id="loginBtn">TRUST THIS BROWSER</button></form><div class="admin-message" id="loginMessage" role="status"></div></div>
 <div class="admin-box" id="adminDashboard" style="display:none"><div class="admin-grid"><div class="admin-stat"><strong id="adminTotal">—</strong><span>TOTAL REGISTERED MEMBERS</span></div><div class="admin-stat"><strong id="adminApproved">—</strong><span>MEMBERS WHO CONSENTED TO CONTACT SHARING</span></div></div><div class="admin-actions"><button class="btn btn-secondary" id="refreshAdmin">↻ REFRESH STATS</button><button class="btn btn-primary" id="downloadVcf">↓ DOWNLOAD APPROVED CONTACTS</button></div><p class="small-note" style="margin-top:14px">The contact file includes only members who explicitly agreed to contact sharing. Keep it private and use it only for the stated community purpose.</p><div class="admin-message" id="adminMessage" role="status"></div></div>
 </div></section>
 <footer><div class="container">Powered by <strong>ALPHA</strong><br>ALPHA STATUS BOOST © 2026. All rights reserved.</div></footer>
@@ -61,7 +61,7 @@ const MEMBER_TARGET=200;
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
 const $=id=>document.getElementById(id);
 const publicView=$("publicView"),adminView=$("adminView"),navTabs=$("navTabs");
-const isAdminRoute=()=>new URLSearchParams(location.search).get("admin")==="login";
+const isAdminRoute=()=>new URLSearchParams(location.search).get("admin")==="setup";
 async function verifyAdmin(){
  const {data:{session},error}=await db.auth.getSession();
  if(error||!session?.user)return false;
@@ -122,7 +122,7 @@ $("registrationForm").addEventListener("submit",async e=>{
  e.preventDefault();
  const name=$("displayName").value.trim(),email=$("email").value.trim().toLowerCase();
  if(name.length<2||name.length>40)return showMessage("Your display name must contain between 2 and 40 characters.","error");
- if(email&&!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email))return showMessage("Please enter a valid email address or leave it empty.","error");
+ if(email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))return showMessage("Please enter a valid email address or leave it empty.","error");
  if(!phoneInput.value.trim()||!iti.isValidNumber())return showMessage("Please enter a valid phone number for your selected country.","error");
  if(!$("registrationConsent").checked)return showMessage("Please agree to the registration terms.","error");
  $("submitBtn").disabled=true;$("submitBtn").textContent="REGISTERING...";$("message").style.display="none";$("groupInvite").style.display="none";
@@ -140,14 +140,14 @@ $("registrationForm").addEventListener("submit",async e=>{
 function adminMessage(id,text,type){const el=$(id);el.textContent=text;el.className="admin-message "+type;el.style.display="block";}
 $("adminLoginForm").addEventListener("submit",async e=>{
  e.preventDefault();const email=$("adminEmail").value.trim().toLowerCase(),password=$("adminPassword").value;
- if(email!==ADMIN_EMAIL)return adminMessage("loginMessage","This account is not authorized for admin access.","error");
- $("loginBtn").disabled=true;$("loginBtn").textContent="SIGNING IN...";$("loginMessage").style.display="none";
+ if(email!==ADMIN_EMAIL)return adminMessage("loginMessage","This account is not authorized to verify this browser.","error");
+ $("loginBtn").disabled=true;$("loginBtn").textContent="VERIFYING BROWSER...";$("loginMessage").style.display="none";
  try{
   const {data,error}=await db.auth.signInWithPassword({email,password});if(error)throw error;
-  if(data.user?.id!==ADMIN_UID||(data.user.email||"").toLowerCase()!==ADMIN_EMAIL){await db.auth.signOut();throw Error("This account is not registered as the authorized administrator.");}
+  if(data.user?.id!==ADMIN_UID||(data.user.email||"").toLowerCase()!==ADMIN_EMAIL){await db.auth.signOut();throw Error("This account is not authorized to manage this website.");}
   navTabs.style.display="flex";history.replaceState({},"",location.pathname);await showAdmin();
  }catch(err){adminMessage("loginMessage",err.message||"Login failed. Check your details and try again.","error");}
- finally{$("loginBtn").disabled=false;$("loginBtn").textContent="SIGN IN";$("adminPassword").value="";}
+ finally{$("loginBtn").disabled=false;$("loginBtn").textContent="TRUST THIS BROWSER";$("adminPassword").value="";}
 });
 
 // This RPC checks auth.uid() against public.admin_users and returns opted-in contacts only.
@@ -169,7 +169,7 @@ $("refreshAdmin").addEventListener("click",loadAdminData);
 function vcfEscape(s){return String(s??"").replace(/\\/g,"\\\\").replace(/\n/g,"\\n").replace(/,/g,"\\,").replace(/;/g,"\\;");}
 $("downloadVcf").addEventListener("click",()=>{
  if(!approvedContacts.length)return adminMessage("adminMessage","There are no approved contacts to export yet.","error");
- const content=approvedContacts.map(m=>{const name=vcfEscape("𖤐 "+(m.display_name||"Alpha Member"));const phone=String(m.phone||"").replace(/[^\\d+]/g,"");return ["BEGIN:VCARD","VERSION:3.0","N:"+name+";;;;","FN:"+name,"TEL;TYPE=CELL:"+phone,"END:VCARD"].join("\r\n");}).join("\r\n")+"\\r\\n";
+ const content=approvedContacts.map(m=>{const name=vcfEscape("𖤐 "+(m.display_name||"Alpha Member"));const phone=String(m.phone||"").replace(/[^\d+]/g,"");return ["BEGIN:VCARD","VERSION:3.0","N:"+name+";;;;","FN:"+name,"TEL;TYPE=CELL:"+phone,"END:VCARD"].join("\r\n");}).join("\r\n")+"\r\n";
  const blob=new Blob([content],{type:"text/vcard;charset=utf-8"}),url=URL.createObjectURL(blob),a=document.createElement("a");
  a.href=url;a.download="ALPHA_STATUS_NETWORK.vcf";document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
  adminMessage("adminMessage","Contact file downloaded. It contains only members who agreed to contact sharing.","success");
