@@ -12,7 +12,6 @@
 
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Orbitron:wght@500;600;700;800&display=swap" rel="stylesheet">
 
-  <!-- International phone input -->
   <link rel="stylesheet"
     href="https://cdn.jsdelivr.net/npm/intl-tel-input@25.3.1/build/css/intlTelInput.css">
 
@@ -215,8 +214,6 @@
       margin-bottom: 35px;
     }
 
-    /* MEMBER TARGET */
-
     .progress-card {
       max-width: 720px;
       margin: 0 auto;
@@ -262,17 +259,9 @@
       font-size: 10px;
     }
 
-    #registeredCount {
-      color: #ff5878;
-    }
-
-    #remainingCount {
-      color: var(--cyan);
-    }
-
-    #targetCount {
-      color: var(--purple);
-    }
+    #registeredCount { color: #ff5878; }
+    #remainingCount { color: var(--cyan); }
+    #targetCount { color: var(--purple); }
 
     .progress-track {
       height: 12px;
@@ -303,8 +292,6 @@
       font-size: 10px;
       margin-top: 14px;
     }
-
-    /* FEATURE CARDS */
 
     .cards {
       display: grid;
@@ -341,8 +328,6 @@
       line-height: 1.8;
     }
 
-    /* REGISTRATION */
-
     .register-section {
       max-width: 650px;
       margin: auto;
@@ -368,7 +353,8 @@
     }
 
     input[type="text"],
-    input[type="tel"] {
+    input[type="tel"],
+    input[type="email"] {
       width: 100%;
       padding: 15px;
       background: rgba(0,0,0,.35);
@@ -384,10 +370,7 @@
       border-color: var(--purple);
     }
 
-    .phone-container {
-      width: 100%;
-    }
-
+    .phone-container,
     .iti {
       width: 100%;
     }
@@ -490,6 +473,48 @@
       border: 1px solid rgba(255,36,76,.2);
     }
 
+    .group-invite {
+      display: none;
+      margin-top: 18px;
+      padding: 22px;
+      text-align: center;
+      background: rgba(37,211,102,.07);
+      border: 1px solid rgba(37,211,102,.3);
+      border-radius: 12px;
+    }
+
+    .group-invite h3 {
+      color: #a8ffbd;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 15px;
+      margin-bottom: 10px;
+    }
+
+    .group-invite p {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.7;
+      margin-bottom: 17px;
+    }
+
+    .join-group-btn {
+      display: block;
+      width: 100%;
+      padding: 15px;
+      border-radius: 9px;
+      color: white;
+      background: linear-gradient(100deg, #128c45, #25d366);
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 13px;
+      transition: .25s;
+    }
+
+    .join-group-btn:hover {
+      transform: translateY(-3px);
+      filter: brightness(1.1);
+    }
+
     .notice {
       margin-top: 20px;
       padding: 15px;
@@ -585,9 +610,6 @@
       </div>
     </section>
 
-
-    <!-- MEMBER COUNTER -->
-
     <section id="progress">
       <div class="container">
 
@@ -638,9 +660,6 @@
       </div>
     </section>
 
-
-    <!-- FEATURES -->
-
     <section id="about">
       <div class="container">
 
@@ -683,9 +702,6 @@
       </div>
     </section>
 
-
-    <!-- REGISTRATION -->
-
     <section id="register">
       <div class="container register-section">
 
@@ -714,6 +730,22 @@
               >
             </div>
 
+            <div class="form-group">
+              <label for="email">
+                Email Address (Optional)
+              </label>
+
+              <input
+                type="email"
+                id="email"
+                placeholder="Enter your email address"
+                autocomplete="email"
+              >
+
+              <span class="hint">
+                You can leave this field empty.
+              </span>
+            </div>
 
             <div class="form-group">
 
@@ -737,7 +769,6 @@
 
             </div>
 
-
             <div class="checkbox-group">
               <input
                 type="checkbox"
@@ -751,7 +782,6 @@
               </label>
             </div>
 
-
             <div class="checkbox-group">
               <input
                 type="checkbox"
@@ -763,7 +793,6 @@
                 shared with approved community members. This is optional.
               </label>
             </div>
-
 
             <button
               type="submit"
@@ -781,11 +810,39 @@
 
           </form>
 
+          <!-- WHATSAPP GROUP INVITATION -->
+
+          <div class="group-invite" id="groupInvite">
+
+            <h3>🎉 WELCOME TO ALPHA!</h3>
+
+            <p>
+              Your registration was successful.
+              You're invited to join ALPHA STATUS NETWORK
+              and connect with the community.
+            </p>
+
+            <a
+              href="https://chat.whatsapp.com/ITUYXhR5j2VFnhpVgXrkXE"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="join-group-btn"
+            >
+              JOIN ALPHA STATUS NETWORK →
+            </a>
+
+          </div>
 
           <div class="notice">
             <strong>PRIVACY NOTICE:</strong>
-            Your number is not publicly displayed by this registration page.
+            Your number and email are not publicly displayed
+            by this registration page.
+
             Contact sharing is optional and requires your permission.
+
+            <br><br>
+
+            Your email is optional. Only submit it if you want to.
 
             <br><br>
 
@@ -799,16 +856,12 @@
 
   </main>
 
-
   <footer>
     <div class="container">
       Powered by <strong>ALPHA</strong><br>
       ALPHA STATUS BOOST © 2026. All rights reserved.
     </div>
   </footer>
-
-
-  <!-- LIBRARIES -->
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
@@ -817,7 +870,6 @@
   <script src="https://cdn.jsdelivr.net/npm/intl-tel-input@25.3.1/build/js/utils.js"></script>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-
 
   <script>
 
@@ -835,6 +887,14 @@
       SUPABASE_URL,
       SUPABASE_KEY
     );
+
+
+    // ==========================================
+    // WHATSAPP GROUP
+    // ==========================================
+
+    const WHATSAPP_GROUP_LINK =
+      "https://chat.whatsapp.com/ITUYXhR5j2VFnhpVgXrkXE";
 
 
     // ==========================================
@@ -864,9 +924,7 @@
           "get_member_count"
         );
 
-        if (error) {
-          throw error;
-        }
+        if (error) throw error;
 
         const total = Number(data);
 
@@ -891,11 +949,14 @@
         progressFill.style.width = percentage + "%";
 
         progressLabel.textContent =
-          percentage.toFixed(1) + "% of our first target completed";
+          percentage.toFixed(1) +
+          "% of our first target completed";
 
         if (total >= MEMBER_TARGET) {
+
           progressLabel.textContent =
             "Our first 200-member milestone has been reached!";
+
         }
 
       } catch (error) {
@@ -912,7 +973,6 @@
 
     }
 
-    // Load count when website opens
     updateMemberCount();
 
 
@@ -920,9 +980,11 @@
     // INTERNATIONAL COUNTRY SELECTOR
     // ==========================================
 
-    const phoneInput = document.getElementById("phone");
+    const phoneInput =
+      document.getElementById("phone");
 
-    const countryHint = document.getElementById("countryHint");
+    const countryHint =
+      document.getElementById("countryHint");
 
     const iti = window.intlTelInput(phoneInput, {
 
@@ -953,22 +1015,26 @@
       geoIpLookup: function(callback) {
 
         fetch("https://ipapi.co/json/")
+
           .then(response => {
             if (!response.ok) {
               throw new Error("Country detection failed");
             }
+
             return response.json();
           })
+
           .then(data => {
+
             callback(
               data && data.country_code
                 ? data.country_code.toLowerCase()
                 : "zw"
             );
+
           })
-          .catch(() => {
-            callback("zw");
-          });
+
+          .catch(() => callback("zw"));
 
       },
 
@@ -994,7 +1060,6 @@
     });
 
 
-    // Display detected country after initialization
     setTimeout(() => {
 
       const country = iti.getSelectedCountryData();
@@ -1031,6 +1096,9 @@
     const messageBox =
       document.getElementById("message");
 
+    const groupInvite =
+      document.getElementById("groupInvite");
+
 
     function showMessage(message, type) {
 
@@ -1052,6 +1120,12 @@
         .value
         .trim();
 
+      const email = document
+        .getElementById("email")
+        .value
+        .trim()
+        .toLowerCase();
+
       const registrationConsent =
         document.getElementById("registrationConsent").checked;
 
@@ -1060,6 +1134,7 @@
 
 
       // Validate name
+
       if (name.length < 2 || name.length > 40) {
 
         showMessage(
@@ -1072,7 +1147,29 @@
       }
 
 
+      // Validate optional email if supplied
+
+      if (email) {
+
+        const emailPattern =
+          /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+        if (!emailPattern.test(email)) {
+
+          showMessage(
+            "Please enter a valid email address or leave it empty.",
+            "error"
+          );
+
+          return;
+
+        }
+
+      }
+
+
       // Validate phone
+
       if (!phoneInput.value.trim() || !iti.isValidNumber()) {
 
         showMessage(
@@ -1085,7 +1182,6 @@
       }
 
 
-      // Get international number in E.164 format
       const internationalPhone = iti.getNumber();
 
 
@@ -1107,17 +1203,20 @@
 
       messageBox.style.display = "none";
 
+      groupInvite.style.display = "none";
+
 
       try {
 
-        // Do not use .select().
-        // Public access to member records remains restricted.
+        // Keep member records private.
+        // Do not add .select().
 
         const { error } = await supabaseClient
           .from("members")
           .insert([
             {
               display_name: name,
+              email: email || null,
               phone: internationalPhone,
               contact_sharing: sharingConsent
             }
@@ -1149,18 +1248,31 @@
         }
 
 
-        // Successful registration
+        // Registration successful
 
         showMessage(
           "✓ Registration successfully submitted! Welcome to Alpha Status Boost.",
           "success"
         );
 
+        // Show WhatsApp invitation
+
+        groupInvite.style.display = "block";
+
+        // Clear form
+
         form.reset();
 
-        iti.setCountry(iti.getSelectedCountryData().iso2 || "zw");
+        // Refresh member count
 
         await updateMemberCount();
+
+        // Bring invitation into view
+
+        groupInvite.scrollIntoView({
+          behavior: "smooth",
+          block: "center"
+        });
 
 
       } catch (error) {
@@ -1187,145 +1299,149 @@
     // THREE.JS BACKGROUND
     // ==========================================
 
-    const canvas = document.getElementById("particles");
+    const canvas =
+      document.getElementById("particles");
 
     if (window.THREE) {
 
-      const scene = new THREE.Scene();
+      try {
 
-      const camera = new THREE.PerspectiveCamera(
-        75,
-        window.innerWidth / window.innerHeight,
-        0.1,
-        1000
-      );
+        const scene = new THREE.Scene();
 
-      const renderer = new THREE.WebGLRenderer({
-        canvas: canvas,
-        alpha: true,
-        antialias: true
-      });
+        const camera = new THREE.PerspectiveCamera(
+          75,
+          window.innerWidth / window.innerHeight,
+          0.1,
+          1000
+        );
 
-      renderer.setPixelRatio(
-        Math.min(window.devicePixelRatio, 2)
-      );
+        const renderer = new THREE.WebGLRenderer({
+          canvas: canvas,
+          alpha: true,
+          antialias: true
+        });
 
-      renderer.setSize(
-        window.innerWidth,
-        window.innerHeight
-      );
-
-      camera.position.z = 5;
-
-
-      // Particle field
-
-      const particleCount = 900;
-
-      const positions = new Float32Array(
-        particleCount * 3
-      );
-
-      for (let i = 0; i < particleCount * 3; i += 3) {
-
-        positions[i] =
-          (Math.random() - 0.5) * 18;
-
-        positions[i + 1] =
-          (Math.random() - 0.5) * 18;
-
-        positions[i + 2] =
-          (Math.random() - 0.5) * 12;
-
-      }
-
-
-      const particleGeometry = new THREE.BufferGeometry();
-
-      particleGeometry.setAttribute(
-        "position",
-        new THREE.BufferAttribute(positions, 3)
-      );
-
-
-      const particleMaterial = new THREE.PointsMaterial({
-        color: 0xff4268,
-        size: 0.025,
-        transparent: true,
-        opacity: 0.8
-      });
-
-
-      const particles = new THREE.Points(
-        particleGeometry,
-        particleMaterial
-      );
-
-      scene.add(particles);
-
-
-      // Rotating wireframe
-
-      const shapeGeometry =
-        new THREE.IcosahedronGeometry(1.2, 1);
-
-      const shapeMaterial = new THREE.MeshBasicMaterial({
-        color: 0x9b45ff,
-        wireframe: true,
-        transparent: true,
-        opacity: 0.17
-      });
-
-      const shape = new THREE.Mesh(
-        shapeGeometry,
-        shapeMaterial
-      );
-
-      shape.position.set(3, 0, -2);
-
-      scene.add(shape);
-
-
-      // Animation
-
-      function animate() {
-
-        requestAnimationFrame(animate);
-
-        particles.rotation.y += 0.00025;
-
-        particles.rotation.x += 0.0001;
-
-        shape.rotation.x += 0.001;
-
-        shape.rotation.y += 0.0015;
-
-        renderer.render(scene, camera);
-
-      }
-
-      animate();
-
-
-      // Resize
-
-      window.addEventListener("resize", function() {
-
-        camera.aspect =
-          window.innerWidth / window.innerHeight;
-
-        camera.updateProjectionMatrix();
+        renderer.setPixelRatio(
+          Math.min(window.devicePixelRatio, 2)
+        );
 
         renderer.setSize(
           window.innerWidth,
           window.innerHeight
         );
 
-        renderer.setPixelRatio(
-          Math.min(window.devicePixelRatio, 2)
+        camera.position.z = 5;
+
+
+        const particleCount = 900;
+
+        const positions = new Float32Array(
+          particleCount * 3
         );
 
-      });
+        for (let i = 0; i < particleCount * 3; i += 3) {
+
+          positions[i] =
+            (Math.random() - 0.5) * 18;
+
+          positions[i + 1] =
+            (Math.random() - 0.5) * 18;
+
+          positions[i + 2] =
+            (Math.random() - 0.5) * 12;
+
+        }
+
+
+        const particleGeometry =
+          new THREE.BufferGeometry();
+
+        particleGeometry.setAttribute(
+          "position",
+          new THREE.BufferAttribute(positions, 3)
+        );
+
+
+        const particleMaterial =
+          new THREE.PointsMaterial({
+            color: 0xff4268,
+            size: 0.025,
+            transparent: true,
+            opacity: 0.8
+          });
+
+
+        const particles = new THREE.Points(
+          particleGeometry,
+          particleMaterial
+        );
+
+        scene.add(particles);
+
+
+        const shapeGeometry =
+          new THREE.IcosahedronGeometry(1.2, 1);
+
+        const shapeMaterial =
+          new THREE.MeshBasicMaterial({
+            color: 0x9b45ff,
+            wireframe: true,
+            transparent: true,
+            opacity: 0.17
+          });
+
+        const shape = new THREE.Mesh(
+          shapeGeometry,
+          shapeMaterial
+        );
+
+        shape.position.set(3, 0, -2);
+
+        scene.add(shape);
+
+
+        function animate() {
+
+          requestAnimationFrame(animate);
+
+          particles.rotation.y += 0.00025;
+
+          particles.rotation.x += 0.0001;
+
+          shape.rotation.x += 0.001;
+
+          shape.rotation.y += 0.0015;
+
+          renderer.render(scene, camera);
+
+        }
+
+        animate();
+
+
+        window.addEventListener("resize", function() {
+
+          camera.aspect =
+            window.innerWidth / window.innerHeight;
+
+          camera.updateProjectionMatrix();
+
+          renderer.setSize(
+            window.innerWidth,
+            window.innerHeight
+          );
+
+          renderer.setPixelRatio(
+            Math.min(window.devicePixelRatio, 2)
+          );
+
+        });
+
+      } catch (error) {
+
+        console.error("Background animation error:", error);
+
+      }
 
     }
 
