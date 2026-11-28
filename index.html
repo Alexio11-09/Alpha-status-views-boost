@@ -265,7 +265,7 @@ if(window.THREE){try{
  const count=900,pos=new Float32Array(count*3);for(let i=0;i<pos.length;i+=3){pos[i]=(Math.random()-.5)*18;pos[i+1]=(Math.random()-.5)*18;pos[i+2]=(Math.random()-.5)*12;}
  const geo=new THREE.BufferGeometry();geo.setAttribute("position",new THREE.BufferAttribute(pos,3));
  const particles=new THREE.Points(geo,new THREE.PointsMaterial({color:0xff4268,size:.025,transparent:true,opacity:.8}));scene.add(particles);
- const shape=new THREE.Mesh(new THREE.IcosahedronGeometry(1.2,1),new THREE.MeshBasicMaterial({color:0x9b45ff,wireframe:true,transparent:true,opacity:.17}));shape.position.set(3,0,-2);scene.add(shape);
+ const shape=new THREE.Mesh(new THREE.IcosahedronGeometry(1.2,1),new THREE.MeshBasicMaterial({color:0x9b45ff,wireframe:true,transparent:true,opacity:.17}));shape.position.set(0,0,-2);scene.add(shape);
  function animate(){requestAnimationFrame(animate);particles.rotation.y+=.00025;particles.rotation.x+=.0001;shape.rotation.x+=.001;shape.rotation.y+=.0015;renderer.render(scene,camera);}animate();
  addEventListener("resize",()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,2));});
 }catch(err){console.error("Three.js background error:",err);}}
