@@ -1,1451 +1,189 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#08080d">
-
-  <title>ALPHA STATUS BOOST</title>
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Orbitron:wght@500;600;700;800&display=swap" rel="stylesheet">
-
-  <link rel="stylesheet"
-    href="https://cdn.jsdelivr.net/npm/intl-tel-input@25.3.1/build/css/intlTelInput.css">
-
-  <style>
-    :root {
-      --bg: #08080d;
-      --card: rgba(20, 20, 32, 0.88);
-      --red: #ff244c;
-      --purple: #a855f7;
-      --cyan: #00e5ff;
-      --text: #f5f5f7;
-      --muted: #9999aa;
-      --border: rgba(255,255,255,0.09);
-    }
-
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      min-height: 100vh;
-      background: var(--bg);
-      color: var(--text);
-      font-family: 'Inter', sans-serif;
-      overflow-x: hidden;
-    }
-
-    #particles {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      z-index: -2;
-      pointer-events: none;
-    }
-
-    body::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      z-index: -1;
-      pointer-events: none;
-      background:
-        radial-gradient(circle at 15% 20%, rgba(255,36,76,.13), transparent 35%),
-        radial-gradient(circle at 85% 35%, rgba(168,85,247,.13), transparent 35%),
-        radial-gradient(circle at 50% 90%, rgba(0,229,255,.08), transparent 35%);
-    }
-
-    .container {
-      width: min(1100px, 92%);
-      margin: auto;
-    }
-
-    header {
-      padding: 22px 0;
-      border-bottom: 1px solid var(--border);
-      backdrop-filter: blur(15px);
-    }
-
-    .nav {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 15px;
-    }
-
-    .logo {
-      font-family: 'Orbitron', sans-serif;
-      font-size: 19px;
-      font-weight: 800;
-      letter-spacing: 1px;
-    }
-
-    .logo span {
-      color: var(--red);
-    }
-
-    .status {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      color: #a8ffbd;
-      font-size: 12px;
-    }
-
-    .status-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: #35e879;
-      box-shadow: 0 0 12px #35e879;
-    }
-
-    .hero {
-      min-height: 530px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 75px 0;
-    }
-
-    .hero-content {
-      max-width: 780px;
-    }
-
-    .badge {
-      display: inline-block;
-      border: 1px solid rgba(255,36,76,.4);
-      background: rgba(255,36,76,.09);
-      color: #ff8298;
-      padding: 9px 17px;
-      border-radius: 30px;
-      font-size: 11px;
-      letter-spacing: 2px;
-      margin-bottom: 27px;
-    }
-
-    h1 {
-      font-family: 'Orbitron', sans-serif;
-      font-size: clamp(34px, 7vw, 68px);
-      line-height: 1.15;
-      font-weight: 800;
-      margin-bottom: 22px;
-    }
-
-    h1 .highlight {
-      background: linear-gradient(90deg, var(--red), var(--purple), var(--cyan));
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-    }
-
-    .hero p {
-      max-width: 620px;
-      margin: auto;
-      color: var(--muted);
-      font-size: 15px;
-      line-height: 1.8;
-    }
-
-    .hero-buttons {
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 13px;
-      margin-top: 32px;
-    }
-
-    .btn {
-      display: inline-block;
-      padding: 14px 24px;
-      border-radius: 9px;
-      text-decoration: none;
-      font-weight: 700;
-      font-size: 13px;
-      transition: .25s;
-      cursor: pointer;
-      border: none;
-    }
-
-    .btn-primary {
-      color: white;
-      background: linear-gradient(100deg, var(--red), #a51cff);
-    }
-
-    .btn-secondary {
-      color: white;
-      border: 1px solid var(--border);
-      background: rgba(255,255,255,.04);
-    }
-
-    .btn:hover {
-      transform: translateY(-3px);
-      filter: brightness(1.15);
-    }
-
-    section {
-      padding: 55px 0;
-    }
-
-    .section-title {
-      font-family: 'Orbitron', sans-serif;
-      text-align: center;
-      font-size: clamp(22px, 4vw, 32px);
-      margin-bottom: 12px;
-    }
-
-    .section-subtitle {
-      color: var(--muted);
-      text-align: center;
-      font-size: 13px;
-      line-height: 1.7;
-      margin-bottom: 35px;
-    }
-
-    .progress-card {
-      max-width: 720px;
-      margin: 0 auto;
-      padding: 30px;
-      background: var(--card);
-      border: 1px solid rgba(255,36,76,.25);
-      border-radius: 17px;
-      box-shadow: 0 0 40px rgba(255,36,76,.06);
-    }
-
-    .progress-heading {
-      text-align: center;
-      font-family: 'Orbitron', sans-serif;
-      font-size: 15px;
-      letter-spacing: 1px;
-      margin-bottom: 25px;
-    }
-
-    .stats {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-      text-align: center;
-      margin-bottom: 27px;
-    }
-
-    .stat {
-      padding: 17px 7px;
-      background: rgba(255,255,255,.035);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-    }
-
-    .stat strong {
-      display: block;
-      font-family: 'Orbitron', sans-serif;
-      font-size: clamp(20px, 4vw, 29px);
-      margin-bottom: 8px;
-    }
-
-    .stat span {
-      color: var(--muted);
-      font-size: 10px;
-    }
-
-    #registeredCount { color: #ff5878; }
-    #remainingCount { color: var(--cyan); }
-    #targetCount { color: var(--purple); }
-
-    .progress-track {
-      height: 12px;
-      width: 100%;
-      border-radius: 20px;
-      overflow: hidden;
-      background: rgba(255,255,255,.08);
-    }
-
-    .progress-fill {
-      height: 100%;
-      width: 0%;
-      border-radius: 20px;
-      background: linear-gradient(90deg, var(--red), var(--purple), var(--cyan));
-      transition: width .8s ease;
-    }
-
-    .progress-label {
-      text-align: center;
-      color: var(--muted);
-      font-size: 11px;
-      margin-top: 14px;
-    }
-
-    .counter-note {
-      text-align: center;
-      color: var(--muted);
-      font-size: 10px;
-      margin-top: 14px;
-    }
-
-    .cards {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 18px;
-    }
-
-    .card {
-      padding: 27px 23px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 15px;
-      transition: .25s;
-    }
-
-    .card:hover {
-      transform: translateY(-5px);
-      border-color: rgba(255,36,76,.5);
-    }
-
-    .card-icon {
-      font-size: 28px;
-      margin-bottom: 17px;
-    }
-
-    .card h3 {
-      font-size: 16px;
-      margin-bottom: 11px;
-    }
-
-    .card p {
-      font-size: 12px;
-      color: var(--muted);
-      line-height: 1.8;
-    }
-
-    .register-section {
-      max-width: 650px;
-      margin: auto;
-    }
-
-    .form-box {
-      padding: 30px;
-      background: var(--card);
-      border: 1px solid rgba(168,85,247,.25);
-      border-radius: 17px;
-      box-shadow: 0 0 50px rgba(168,85,247,.07);
-    }
-
-    .form-group {
-      margin-bottom: 20px;
-    }
-
-    label {
-      display: block;
-      margin-bottom: 9px;
-      font-size: 12px;
-      font-weight: 700;
-    }
-
-    input[type="text"],
-    input[type="tel"],
-    input[type="email"] {
-      width: 100%;
-      padding: 15px;
-      background: rgba(0,0,0,.35);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      outline: none;
-      color: white;
-      font-family: inherit;
-      font-size: 14px;
-    }
-
-    input:focus {
-      border-color: var(--purple);
-    }
-
-    .phone-container,
-    .iti {
-      width: 100%;
-    }
-
-    .iti input {
-      width: 100%;
-      padding-top: 15px;
-      padding-bottom: 15px;
-      padding-left: 95px !important;
-      background: rgba(0,0,0,.35) !important;
-      border: 1px solid var(--border) !important;
-      border-radius: 8px !important;
-      color: white !important;
-    }
-
-    .iti__dropdown-content {
-      background: #171722;
-      color: white;
-      border: 1px solid var(--border);
-    }
-
-    .iti__country {
-      color: white;
-    }
-
-    .iti__country:hover,
-    .iti__country.iti__highlight {
-      background: #29293a;
-    }
-
-    .iti__search-input {
-      background: #101018 !important;
-      color: white !important;
-    }
-
-    .hint {
-      display: block;
-      color: var(--muted);
-      font-size: 11px;
-      margin-top: 8px;
-    }
-
-    .checkbox-group {
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
-      margin: 17px 0;
-      color: #c3c3d0;
-      font-size: 12px;
-      line-height: 1.7;
-    }
-
-    .checkbox-group input {
-      margin-top: 3px;
-      accent-color: var(--red);
-    }
-
-    .checkbox-group label {
-      margin: 0;
-      font-weight: 400;
-    }
-
-    .submit-btn {
-      width: 100%;
-      padding: 16px;
-      border: none;
-      border-radius: 9px;
-      color: white;
-      background: linear-gradient(100deg, var(--red), #8c35e8);
-      font-weight: 800;
-      font-size: 13px;
-      cursor: pointer;
-    }
-
-    .submit-btn:disabled {
-      opacity: .6;
-      cursor: not-allowed;
-    }
-
-    #message {
-      display: none;
-      margin-top: 17px;
-      padding: 14px;
-      border-radius: 8px;
-      font-size: 12px;
-      line-height: 1.6;
-    }
-
-    #message.success {
-      display: block;
-      color: #a8ffbd;
-      background: rgba(53,232,121,.09);
-      border: 1px solid rgba(53,232,121,.2);
-    }
-
-    #message.error {
-      display: block;
-      color: #ff9eae;
-      background: rgba(255,36,76,.09);
-      border: 1px solid rgba(255,36,76,.2);
-    }
-
-    .group-invite {
-      display: none;
-      margin-top: 18px;
-      padding: 22px;
-      text-align: center;
-      background: rgba(37,211,102,.07);
-      border: 1px solid rgba(37,211,102,.3);
-      border-radius: 12px;
-    }
-
-    .group-invite h3 {
-      color: #a8ffbd;
-      font-family: 'Orbitron', sans-serif;
-      font-size: 15px;
-      margin-bottom: 10px;
-    }
-
-    .group-invite p {
-      color: var(--muted);
-      font-size: 12px;
-      line-height: 1.7;
-      margin-bottom: 17px;
-    }
-
-    .join-group-btn {
-      display: block;
-      width: 100%;
-      padding: 15px;
-      border-radius: 9px;
-      color: white;
-      background: linear-gradient(100deg, #128c45, #25d366);
-      text-decoration: none;
-      font-weight: 800;
-      font-size: 13px;
-      transition: .25s;
-    }
-
-    .join-group-btn:hover {
-      transform: translateY(-3px);
-      filter: brightness(1.1);
-    }
-
-    .notice {
-      margin-top: 20px;
-      padding: 15px;
-      border-radius: 9px;
-      background: rgba(0,229,255,.05);
-      border: 1px solid rgba(0,229,255,.13);
-      color: #b9dce2;
-      font-size: 11px;
-      line-height: 1.8;
-    }
-
-    footer {
-      border-top: 1px solid var(--border);
-      padding: 28px 0;
-      text-align: center;
-      color: var(--muted);
-      font-size: 11px;
-      line-height: 2;
-      margin-top: 50px;
-    }
-
-    footer strong {
-      color: var(--red);
-    }
-
-    @media (max-width: 750px) {
-      .cards {
-        grid-template-columns: 1fr;
-      }
-
-      .hero {
-        min-height: 460px;
-      }
-
-      .form-box {
-        padding: 22px 17px;
-      }
-
-      .logo {
-        font-size: 14px;
-      }
-
-      .progress-card {
-        padding: 22px 15px;
-      }
-    }
-  </style>
-</head>
-
-<body>
-
-  <canvas id="particles"></canvas>
-
-  <header>
-    <div class="container nav">
-      <div class="logo">ALPHA <span>STATUS BOOST</span></div>
-
-      <div class="status">
-        <span class="status-dot"></span>
-        Registration Open
-      </div>
-    </div>
-  </header>
-
-  <main>
-
-    <section class="hero">
-      <div class="container hero-content">
-
-        <div class="badge">THE ALPHA COMMUNITY</div>
-
-        <h1>
-          CONNECT.<br>
-          <span class="highlight">GROW TOGETHER.</span>
-        </h1>
-
-        <p>
-          Join the Alpha Status Boost community.
-          Register your WhatsApp details and connect
-          with other members who choose to participate.
-        </p>
-
-        <div class="hero-buttons">
-          <a href="#register" class="btn btn-primary">
-            REGISTER NOW
-          </a>
-
-          <a href="#progress" class="btn btn-secondary">
-            VIEW PROGRESS
-          </a>
-        </div>
-
-      </div>
-    </section>
-
-    <section id="progress">
-      <div class="container">
-
-        <h2 class="section-title">COMMUNITY PROGRESS</h2>
-
-        <p class="section-subtitle">
-          Our first milestone: 200 registered members.
-        </p>
-
-        <div class="progress-card">
-
-          <div class="progress-heading">
-            THE ROAD TO 200
-          </div>
-
-          <div class="stats">
-
-            <div class="stat">
-              <strong id="registeredCount">...</strong>
-              <span>REGISTERED</span>
-            </div>
-
-            <div class="stat">
-              <strong id="remainingCount">...</strong>
-              <span>REMAINING</span>
-            </div>
-
-            <div class="stat">
-              <strong id="targetCount">200</strong>
-              <span>TARGET</span>
-            </div>
-
-          </div>
-
-          <div class="progress-track">
-            <div class="progress-fill" id="progressFill"></div>
-          </div>
-
-          <div class="progress-label" id="progressLabel">
-            Loading community progress...
-          </div>
-
-          <div class="counter-note">
-            Live registration count
-          </div>
-
-        </div>
-      </div>
-    </section>
-
-    <section id="about">
-      <div class="container">
-
-        <h2 class="section-title">HOW IT WORKS</h2>
-
-        <p class="section-subtitle">
-          A simple community registration process.
-        </p>
-
-        <div class="cards">
-
-          <div class="card">
-            <div class="card-icon">📝</div>
-            <h3>01. Register</h3>
-            <p>
-              Enter your WhatsApp display name and
-              international phone number.
-            </p>
-          </div>
-
-          <div class="card">
-            <div class="card-icon">🌍</div>
-            <h3>02. Connect</h3>
-            <p>
-              Become part of a community of people
-              who choose to connect and support one another.
-            </p>
-          </div>
-
-          <div class="card">
-            <div class="card-icon">📱</div>
-            <h3>03. Participate</h3>
-            <p>
-              Participate in community activities
-              according to your preferences.
-            </p>
-          </div>
-
-        </div>
-      </div>
-    </section>
-
-    <section id="register">
-      <div class="container register-section">
-
-        <h2 class="section-title">JOIN THE COMMUNITY</h2>
-
-        <p class="section-subtitle">
-          Complete the form below to register.
-        </p>
-
-        <div class="form-box">
-
-          <form id="registrationForm">
-
-            <div class="form-group">
-              <label for="displayName">
-                WhatsApp Display Name
-              </label>
-
-              <input
-                type="text"
-                id="displayName"
-                placeholder="Enter your WhatsApp name"
-                minlength="2"
-                maxlength="40"
-                required
-              >
-            </div>
-
-            <div class="form-group">
-              <label for="email">
-                Email Address (Optional)
-              </label>
-
-              <input
-                type="email"
-                id="email"
-                placeholder="Enter your email address"
-                autocomplete="email"
-              >
-
-              <span class="hint">
-                You can leave this field empty.
-              </span>
-            </div>
-
-            <div class="form-group">
-
-              <label for="phone">
-                WhatsApp Phone Number
-              </label>
-
-              <div class="phone-container">
-                <input
-                  type="tel"
-                  id="phone"
-                  placeholder="Enter your phone number"
-                  autocomplete="tel"
-                  required
-                >
-              </div>
-
-              <span class="hint" id="countryHint">
-                Detecting your country...
-              </span>
-
-            </div>
-
-            <div class="checkbox-group">
-              <input
-                type="checkbox"
-                id="registrationConsent"
-                required
-              >
-
-              <label for="registrationConsent">
-                I agree to submit my display name and phone number
-                for registration in the Alpha Status Boost community.
-              </label>
-            </div>
-
-            <div class="checkbox-group">
-              <input
-                type="checkbox"
-                id="sharingConsent"
-              >
-
-              <label for="sharingConsent">
-                I separately agree to allow my phone number to be
-                shared with approved community members. This is optional.
-              </label>
-            </div>
-
-            <button
-              type="submit"
-              class="submit-btn"
-              id="submitBtn"
-            >
-              REGISTER NOW
-            </button>
-
-            <div
-              id="message"
-              role="status"
-              aria-live="polite"
-            ></div>
-
-          </form>
-
-          <!-- WHATSAPP GROUP INVITATION -->
-
-          <div class="group-invite" id="groupInvite">
-
-            <h3>🎉 WELCOME TO ALPHA!</h3>
-
-            <p>
-              Your registration was successful.
-              You're invited to join ALPHA STATUS NETWORK
-              and connect with the community.
-            </p>
-
-            <a
-              href="https://chat.whatsapp.com/ITUYXhR5j2VFnhpVgXrkXE"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="join-group-btn"
-            >
-              JOIN ALPHA STATUS NETWORK →
-            </a>
-
-          </div>
-
-          <div class="notice">
-            <strong>PRIVACY NOTICE:</strong>
-            Your number and email are not publicly displayed
-            by this registration page.
-
-            Contact sharing is optional and requires your permission.
-
-            <br><br>
-
-            Your email is optional. Only submit it if you want to.
-
-            <br><br>
-
-            Registering does not guarantee WhatsApp status views.
-            WhatsApp privacy settings and contact requirements still apply.
-          </div>
-
-        </div>
-      </div>
-    </section>
-
-  </main>
-
-  <footer>
-    <div class="container">
-      Powered by <strong>ALPHA</strong><br>
-      ALPHA STATUS BOOST © 2026. All rights reserved.
-    </div>
-  </footer>
-
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
-  <script src="https://cdn.jsdelivr.net/npm/intl-tel-input@25.3.1/build/js/intlTelInput.min.js"></script>
-
-  <script src="https://cdn.jsdelivr.net/npm/intl-tel-input@25.3.1/build/js/utils.js"></script>
-
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-
-  <script>
-
-    // ==========================================
-    // SUPABASE CONNECTION
-    // ==========================================
-
-    const SUPABASE_URL =
-      "https://xhkcoxruwgqbztclxvvz.supabase.co";
-
-    const SUPABASE_KEY =
-      "sb_publishable_jJqVPXMctpTwqrX2OEPTxw_zZuXkPu5";
-
-    const supabaseClient = window.supabase.createClient(
-      SUPABASE_URL,
-      SUPABASE_KEY
-    );
-
-
-    // ==========================================
-    // WHATSAPP GROUP
-    // ==========================================
-
-    const WHATSAPP_GROUP_LINK =
-      "https://chat.whatsapp.com/ITUYXhR5j2VFnhpVgXrkXE";
-
-
-    // ==========================================
-    // MEMBER TARGET
-    // ==========================================
-
-    const MEMBER_TARGET = 200;
-
-    const registeredCount =
-      document.getElementById("registeredCount");
-
-    const remainingCount =
-      document.getElementById("remainingCount");
-
-    const progressFill =
-      document.getElementById("progressFill");
-
-    const progressLabel =
-      document.getElementById("progressLabel");
-
-
-    async function updateMemberCount() {
-
-      try {
-
-        const { data, error } = await supabaseClient.rpc(
-          "get_member_count"
-        );
-
-        if (error) throw error;
-
-        const total = Number(data);
-
-        if (!Number.isFinite(total)) {
-          throw new Error("Invalid member count");
-        }
-
-        const remaining = Math.max(
-          0,
-          MEMBER_TARGET - total
-        );
-
-        const percentage = Math.min(
-          100,
-          (total / MEMBER_TARGET) * 100
-        );
-
-        registeredCount.textContent = total;
-
-        remainingCount.textContent = remaining;
-
-        progressFill.style.width = percentage + "%";
-
-        progressLabel.textContent =
-          percentage.toFixed(1) +
-          "% of our first target completed";
-
-        if (total >= MEMBER_TARGET) {
-
-          progressLabel.textContent =
-            "Our first 200-member milestone has been reached!";
-
-        }
-
-      } catch (error) {
-
-        console.error("Counter error:", error);
-
-        registeredCount.textContent = "—";
-        remainingCount.textContent = "—";
-
-        progressLabel.textContent =
-          "Unable to load the member count. Please refresh.";
-
-      }
-
-    }
-
-    updateMemberCount();
-
-
-    // ==========================================
-    // INTERNATIONAL COUNTRY SELECTOR
-    // ==========================================
-
-    const phoneInput =
-      document.getElementById("phone");
-
-    const countryHint =
-      document.getElementById("countryHint");
-
-    const iti = window.intlTelInput(phoneInput, {
-
-      initialCountry: "auto",
-
-      separateDialCode: true,
-
-      nationalMode: true,
-
-      allowDropdown: true,
-
-      countrySearch: true,
-
-      preferredCountries: [
-        "zw",
-        "za",
-        "ng",
-        "ke",
-        "tz",
-        "gh",
-        "zm",
-        "bw",
-        "mw",
-        "us",
-        "gb"
-      ],
-
-      geoIpLookup: function(callback) {
-
-        fetch("https://ipapi.co/json/")
-
-          .then(response => {
-            if (!response.ok) {
-              throw new Error("Country detection failed");
-            }
-
-            return response.json();
-          })
-
-          .then(data => {
-
-            callback(
-              data && data.country_code
-                ? data.country_code.toLowerCase()
-                : "zw"
-            );
-
-          })
-
-          .catch(() => callback("zw"));
-
-      },
-
-      loadUtils: () =>
-        import(
-          "https://cdn.jsdelivr.net/npm/intl-tel-input@25.3.1/build/js/utils.js"
-        )
-
-    });
-
-
-    phoneInput.addEventListener("countrychange", function() {
-
-      const country = iti.getSelectedCountryData();
-
-      countryHint.textContent =
-        "Selected country: " +
-        (country.name || "Unknown") +
-        " (+" +
-        country.dialCode +
-        ")";
-
-    });
-
-
-    setTimeout(() => {
-
-      const country = iti.getSelectedCountryData();
-
-      if (country && country.iso2) {
-
-        countryHint.textContent =
-          "Detected country: " +
-          country.name +
-          " (+" +
-          country.dialCode +
-          "). You can change it.";
-
-      } else {
-
-        countryHint.textContent =
-          "Choose your country and enter your number.";
-
-      }
-
-    }, 1200);
-
-
-    // ==========================================
-    // REGISTRATION SYSTEM
-    // ==========================================
-
-    const form =
-      document.getElementById("registrationForm");
-
-    const submitBtn =
-      document.getElementById("submitBtn");
-
-    const messageBox =
-      document.getElementById("message");
-
-    const groupInvite =
-      document.getElementById("groupInvite");
-
-
-    function showMessage(message, type) {
-
-      messageBox.textContent = message;
-
-      messageBox.className = type;
-
-      messageBox.style.display = "block";
-
-    }
-
-
-    form.addEventListener("submit", async function(event) {
-
-      event.preventDefault();
-
-      const name = document
-        .getElementById("displayName")
-        .value
-        .trim();
-
-      const email = document
-        .getElementById("email")
-        .value
-        .trim()
-        .toLowerCase();
-
-      const registrationConsent =
-        document.getElementById("registrationConsent").checked;
-
-      const sharingConsent =
-        document.getElementById("sharingConsent").checked;
-
-
-      // Validate name
-
-      if (name.length < 2 || name.length > 40) {
-
-        showMessage(
-          "Your display name must contain between 2 and 40 characters.",
-          "error"
-        );
-
-        return;
-
-      }
-
-
-      // Validate optional email if supplied
-
-      if (email) {
-
-        const emailPattern =
-          /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-        if (!emailPattern.test(email)) {
-
-          showMessage(
-            "Please enter a valid email address or leave it empty.",
-            "error"
-          );
-
-          return;
-
-        }
-
-      }
-
-
-      // Validate phone
-
-      if (!phoneInput.value.trim() || !iti.isValidNumber()) {
-
-        showMessage(
-          "Please enter a valid phone number for your selected country.",
-          "error"
-        );
-
-        return;
-
-      }
-
-
-      const internationalPhone = iti.getNumber();
-
-
-      if (!registrationConsent) {
-
-        showMessage(
-          "Please agree to the registration terms.",
-          "error"
-        );
-
-        return;
-
-      }
-
-
-      submitBtn.disabled = true;
-
-      submitBtn.textContent = "REGISTERING...";
-
-      messageBox.style.display = "none";
-
-      groupInvite.style.display = "none";
-
-
-      try {
-
-        // Keep member records private.
-        // Do not add .select().
-
-        const { error } = await supabaseClient
-          .from("members")
-          .insert([
-            {
-              display_name: name,
-              email: email || null,
-              phone: internationalPhone,
-              contact_sharing: sharingConsent
-            }
-          ]);
-
-
-        if (error) {
-
-          console.error("Registration error:", error);
-
-          if (error.code === "23505") {
-
-            showMessage(
-              "This phone number is already registered.",
-              "error"
-            );
-
-          } else {
-
-            showMessage(
-              "Registration failed. Please try again later.",
-              "error"
-            );
-
-          }
-
-          return;
-
-        }
-
-
-        // Registration successful
-
-        showMessage(
-          "✓ Registration successfully submitted! Welcome to Alpha Status Boost.",
-          "success"
-        );
-
-        // Show WhatsApp invitation
-
-        groupInvite.style.display = "block";
-
-        // Clear form
-
-        form.reset();
-
-        // Refresh member count
-
-        await updateMemberCount();
-
-        // Bring invitation into view
-
-        groupInvite.scrollIntoView({
-          behavior: "smooth",
-          block: "center"
-        });
-
-
-      } catch (error) {
-
-        console.error("Unexpected error:", error);
-
-        showMessage(
-          "Something went wrong. Check your internet connection and try again.",
-          "error"
-        );
-
-      } finally {
-
-        submitBtn.disabled = false;
-
-        submitBtn.textContent = "REGISTER NOW";
-
-      }
-
-    });
-
-
-    // ==========================================
-    // THREE.JS BACKGROUND
-    // ==========================================
-
-    const canvas =
-      document.getElementById("particles");
-
-    if (window.THREE) {
-
-      try {
-
-        const scene = new THREE.Scene();
-
-        const camera = new THREE.PerspectiveCamera(
-          75,
-          window.innerWidth / window.innerHeight,
-          0.1,
-          1000
-        );
-
-        const renderer = new THREE.WebGLRenderer({
-          canvas: canvas,
-          alpha: true,
-          antialias: true
-        });
-
-        renderer.setPixelRatio(
-          Math.min(window.devicePixelRatio, 2)
-        );
-
-        renderer.setSize(
-          window.innerWidth,
-          window.innerHeight
-        );
-
-        camera.position.z = 5;
-
-
-        const particleCount = 900;
-
-        const positions = new Float32Array(
-          particleCount * 3
-        );
-
-        for (let i = 0; i < particleCount * 3; i += 3) {
-
-          positions[i] =
-            (Math.random() - 0.5) * 18;
-
-          positions[i + 1] =
-            (Math.random() - 0.5) * 18;
-
-          positions[i + 2] =
-            (Math.random() - 0.5) * 12;
-
-        }
-
-
-        const particleGeometry =
-          new THREE.BufferGeometry();
-
-        particleGeometry.setAttribute(
-          "position",
-          new THREE.BufferAttribute(positions, 3)
-        );
-
-
-        const particleMaterial =
-          new THREE.PointsMaterial({
-            color: 0xff4268,
-            size: 0.025,
-            transparent: true,
-            opacity: 0.8
-          });
-
-
-        const particles = new THREE.Points(
-          particleGeometry,
-          particleMaterial
-        );
-
-        scene.add(particles);
-
-
-        const shapeGeometry =
-          new THREE.IcosahedronGeometry(1.2, 1);
-
-        const shapeMaterial =
-          new THREE.MeshBasicMaterial({
-            color: 0x9b45ff,
-            wireframe: true,
-            transparent: true,
-            opacity: 0.17
-          });
-
-        const shape = new THREE.Mesh(
-          shapeGeometry,
-          shapeMaterial
-        );
-
-        shape.position.set(3, 0, -2);
-
-        scene.add(shape);
-
-
-        function animate() {
-
-          requestAnimationFrame(animate);
-
-          particles.rotation.y += 0.00025;
-
-          particles.rotation.x += 0.0001;
-
-          shape.rotation.x += 0.001;
-
-          shape.rotation.y += 0.0015;
-
-          renderer.render(scene, camera);
-
-        }
-
-        animate();
-
-
-        window.addEventListener("resize", function() {
-
-          camera.aspect =
-            window.innerWidth / window.innerHeight;
-
-          camera.updateProjectionMatrix();
-
-          renderer.setSize(
-            window.innerWidth,
-            window.innerHeight
-          );
-
-          renderer.setPixelRatio(
-            Math.min(window.devicePixelRatio, 2)
-          );
-
-        });
-
-      } catch (error) {
-
-        console.error("Background animation error:", error);
-
-      }
-
-    }
-
-  </script>
-
-</body>
-</html>
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#08080d">
+<title>ALPHA STATUS BOOST</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Orbitron:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/intl-tel-input@25.3.1/build/css/intlTelInput.css">
+<style>
+:root{--bg:#08080d;--card:rgba(20,20,32,.9);--red:#ff244c;--purple:#a855f7;--cyan:#00e5ff;--text:#f5f5f7;--muted:#9999aa;--border:rgba(255,255,255,.09)}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}body{min-height:100vh;background:var(--bg);color:var(--text);font-family:Inter,sans-serif;overflow-x:hidden}
+#particles{position:fixed;inset:0;width:100%;height:100%;z-index:-2;pointer-events:none}body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(circle at 15% 20%,#ff244c22,transparent 35%),radial-gradient(circle at 85% 35%,#a855f722,transparent 35%),radial-gradient(circle at 50% 90%,#00e5ff14,transparent 35%)}
+.container{width:min(1100px,92%);margin:auto}header{padding:20px 0;border-bottom:1px solid var(--border);backdrop-filter:blur(15px);position:relative;z-index:5}.nav{display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}.logo{font:800 19px Orbitron;letter-spacing:1px}.logo span,footer strong{color:var(--red)}.status{display:flex;align-items:center;gap:8px;color:#a8ffbd;font-size:12px}.status-dot{width:8px;height:8px;border-radius:50%;background:#35e879;box-shadow:0 0 12px #35e879}
+.nav-tabs{display:none;gap:8px;align-items:center}.tab-btn{padding:9px 13px;border:1px solid var(--border);border-radius:8px;background:#ffffff0a;color:white;font-weight:700;font-size:11px;cursor:pointer}.tab-btn.active{background:linear-gradient(100deg,var(--red),#8c35e8)}
+.hero{min-height:500px;display:flex;align-items:center;justify-content:center;text-align:center;padding:70px 0}.hero-content{max-width:780px}.badge{display:inline-block;border:1px solid #ff244c66;background:#ff244c17;color:#ff8298;padding:9px 17px;border-radius:30px;font-size:11px;letter-spacing:2px;margin-bottom:27px}h1{font:800 clamp(34px,7vw,68px)/1.15 Orbitron;margin-bottom:22px}h1 .highlight{background:linear-gradient(90deg,var(--red),var(--purple),var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}.hero p{max-width:620px;margin:auto;color:var(--muted);font-size:15px;line-height:1.8}.hero-buttons{display:flex;justify-content:center;flex-wrap:wrap;gap:13px;margin-top:32px}
+.btn{display:inline-block;padding:14px 24px;border-radius:9px;text-decoration:none;font-weight:700;font-size:13px;cursor:pointer;border:0;transition:.25s}.btn-primary,.submit-btn{color:white;background:linear-gradient(100deg,var(--red),#8c35e8)}.btn-secondary{color:white;border:1px solid var(--border);background:#ffffff0a}.btn:hover{transform:translateY(-3px);filter:brightness(1.15)}
+section{padding:50px 0}.section-title{font:700 clamp(22px,4vw,32px) Orbitron;text-align:center;margin-bottom:12px}.section-subtitle{color:var(--muted);text-align:center;font-size:13px;line-height:1.7;margin-bottom:35px}
+.progress-card{max-width:720px;margin:auto;padding:30px;background:var(--card);border:1px solid #ff244c40;border-radius:17px}.progress-heading{text-align:center;font:15px Orbitron;margin-bottom:25px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;text-align:center;margin-bottom:27px}.stat{padding:17px 7px;background:#ffffff09;border:1px solid var(--border);border-radius:10px}.stat strong{display:block;font:700 clamp(20px,4vw,29px) Orbitron;margin-bottom:8px}.stat span{color:var(--muted);font-size:10px}#registeredCount{color:#ff5878}#remainingCount{color:var(--cyan)}#targetCount{color:var(--purple)}.progress-track{height:12px;border-radius:20px;overflow:hidden;background:#ffffff14}.progress-fill{height:100%;width:0;border-radius:20px;background:linear-gradient(90deg,var(--red),var(--purple),var(--cyan));transition:width .8s}.progress-label,.counter-note{text-align:center;color:var(--muted);font-size:11px;margin-top:14px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.card,.form-box,.admin-box{padding:27px 23px;background:var(--card);border:1px solid var(--border);border-radius:15px}.card:hover{transform:translateY(-4px);border-color:#ff244c80}.card-icon{font-size:28px;margin-bottom:17px}.card h3{font-size:16px;margin-bottom:11px}.card p{font-size:12px;color:var(--muted);line-height:1.8}.register-section{max-width:650px;margin:auto}.form-box,.admin-box{border-color:#a855f740;box-shadow:0 0 45px #a855f711}.form-group{margin-bottom:20px}label{display:block;margin-bottom:9px;font-size:12px;font-weight:700}input[type=text],input[type=tel],input[type=email],input[type=password]{width:100%;padding:15px;background:#0006;border:1px solid var(--border);border-radius:8px;outline:0;color:white;font:14px Inter}input:focus{border-color:var(--purple)}.iti{width:100%}.iti input{width:100%;padding:15px 15px 15px 95px!important;background:#0006!important;border:1px solid var(--border)!important;border-radius:8px!important;color:white!important}.iti__dropdown-content{background:#171722;color:white}.iti__country{color:white}.iti__country:hover,.iti__country.iti__highlight{background:#29293a}.iti__search-input{background:#101018!important;color:white!important}.hint{display:block;color:var(--muted);font-size:11px;margin-top:8px}
+.checkbox-group{display:flex;align-items:flex-start;gap:10px;margin:17px 0;color:#c3c3d0;font-size:12px;line-height:1.7}.checkbox-group input{margin-top:3px;accent-color:var(--red)}.checkbox-group label{margin:0;font-weight:400}.submit-btn{width:100%;padding:16px;border:0;border-radius:9px;font-weight:800;font-size:13px;cursor:pointer}.submit-btn:disabled{opacity:.6;cursor:not-allowed}
+#message,.admin-message{display:none;margin-top:17px;padding:14px;border-radius:8px;font-size:12px;line-height:1.6}.success{display:block!important;color:#a8ffbd;background:#35e87917;border:1px solid #35e87933}.error{display:block!important;color:#ff9eae;background:#ff244c17;border:1px solid #ff244c33}.group-invite{display:none;margin-top:18px;padding:22px;text-align:center;background:#25d36612;border:1px solid #25d36655;border-radius:12px}.group-invite h3{color:#a8ffbd;font:15px Orbitron;margin-bottom:10px}.group-invite p{color:var(--muted);font-size:12px;line-height:1.7;margin-bottom:17px}.join-group-btn{display:block;padding:15px;border-radius:9px;color:white;background:linear-gradient(100deg,#128c45,#25d366);text-decoration:none;font-weight:800;font-size:13px}
+.notice{margin-top:20px;padding:15px;border-radius:9px;background:#00e5ff0d;border:1px solid #00e5ff22;color:#b9dce2;font-size:11px;line-height:1.8}
+#adminView{display:none;min-height:70vh;padding:55px 0}#adminView .admin-wrap{max-width:850px;margin:auto}.admin-box{margin:20px auto}.admin-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin:20px 0}.admin-stat{padding:20px;background:#ffffff09;border:1px solid var(--border);border-radius:10px}.admin-stat strong{display:block;font:700 27px Orbitron;color:var(--cyan);margin-bottom:8px}.admin-stat span,.small-note{font-size:11px;color:var(--muted);line-height:1.7}.admin-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}.admin-actions .btn{flex:1;text-align:center;min-width:145px}
+footer{border-top:1px solid var(--border);padding:28px 0;text-align:center;color:var(--muted);font-size:11px;line-height:2;margin-top:50px}
+@media(max-width:750px){.cards{grid-template-columns:1fr}.hero{min-height:440px}.form-box,.admin-box{padding:22px 17px}.logo{font-size:14px}.progress-card{padding:22px 15px}.admin-grid{grid-template-columns:1fr}.nav-tabs{width:100%}}
+</style></head><body>
+<canvas id="particles"></canvas>
+<header><div class="container nav"><div class="logo">ALPHA <span>STATUS BOOST</span></div><div class="status" id="publicStatus"><span class="status-dot"></span>Registration Open</div>
+<nav class="nav-tabs" id="navTabs"><button class="tab-btn active" id="publicTab">PUBLIC</button><button class="tab-btn" id="adminTab">𖤐 ADMIN PANEL</button><button class="tab-btn" id="logoutTab">LOG OUT</button></nav></div></header>
+<main id="publicView">
+<section class="hero"><div class="container hero-content"><div class="badge">THE ALPHA COMMUNITY</div><h1>CONNECT.<br><span class="highlight">GROW TOGETHER.</span></h1><p>Join the Alpha Status Boost community. Register your WhatsApp details and connect with other members who choose to participate.</p><div class="hero-buttons"><a href="#register" class="btn btn-primary">REGISTER NOW</a><a href="#progress" class="btn btn-secondary">VIEW PROGRESS</a></div></div></section>
+<section id="progress"><div class="container"><h2 class="section-title">COMMUNITY PROGRESS</h2><p class="section-subtitle">Our first milestone: 200 registered members.</p><div class="progress-card"><div class="progress-heading">THE ROAD TO 200</div><div class="stats"><div class="stat"><strong id="registeredCount">...</strong><span>REGISTERED</span></div><div class="stat"><strong id="remainingCount">...</strong><span>REMAINING</span></div><div class="stat"><strong id="targetCount">200</strong><span>TARGET</span></div></div><div class="progress-track"><div class="progress-fill" id="progressFill"></div></div><div class="progress-label" id="progressLabel">Loading community progress...</div><div class="counter-note">Live registration count</div></div></div></section>
+<section id="about"><div class="container"><h2 class="section-title">HOW IT WORKS</h2><p class="section-subtitle">A simple community registration process.</p><div class="cards"><div class="card"><div class="card-icon">📝</div><h3>01. Register</h3><p>Enter your WhatsApp display name and international phone number.</p></div><div class="card"><div class="card-icon">🌍</div><h3>02. Connect</h3><p>Become part of a community of people who choose to connect and support one another.</p></div><div class="card"><div class="card-icon">📱</div><h3>03. Participate</h3><p>Participate in community activities according to your preferences.</p></div></div></div></section>
+<section id="register"><div class="container register-section"><h2 class="section-title">JOIN THE COMMUNITY</h2><p class="section-subtitle">Complete the form below to register.</p><div class="form-box">
+<form id="registrationForm">
+<div class="form-group"><label for="displayName">WhatsApp Display Name</label><input type="text" id="displayName" placeholder="Enter your WhatsApp name" minlength="2" maxlength="40" required></div>
+<div class="form-group"><label for="email">Email Address (Optional)</label><input type="email" id="email" placeholder="Enter your email address" autocomplete="email"><span class="hint">You can leave this field empty.</span></div>
+<div class="form-group"><label for="phone">WhatsApp Phone Number</label><input type="tel" id="phone" placeholder="Enter your phone number" autocomplete="tel" required><span class="hint" id="countryHint">Detecting your country...</span></div>
+<div class="checkbox-group"><input type="checkbox" id="registrationConsent" required><label for="registrationConsent">I agree to submit my display name and phone number for registration in the Alpha Status Boost community.</label></div>
+<div class="checkbox-group"><input type="checkbox" id="sharingConsent"><label for="sharingConsent">I separately agree to allow my phone number to be shared with approved community members. This is optional.</label></div>
+<button type="submit" class="submit-btn" id="submitBtn">REGISTER NOW</button><div id="message" role="status" aria-live="polite"></div></form>
+<div class="group-invite" id="groupInvite"><h3>🎉 WELCOME TO ALPHA!</h3><p>Your registration was successful. You're invited to join ALPHA STATUS NETWORK and connect with the community.</p><a href="https://chat.whatsapp.com/ITUYXhR5j2VFnhpVgXrkXE" target="_blank" rel="noopener noreferrer" class="join-group-btn">JOIN ALPHA STATUS NETWORK →</a></div>
+<div class="notice"><strong>PRIVACY NOTICE:</strong> Your number and email are not publicly displayed by this registration page. Contact sharing is optional and requires your permission.<br><br>Your email is optional. Only submit it if you want to.<br><br>Registering does not guarantee WhatsApp status views. WhatsApp privacy settings and contact requirements still apply.</div>
+</div></div></section></main>
+
+<section id="adminView"><div class="container admin-wrap"><h2 class="section-title">ALPHA ADMIN PANEL</h2><p class="section-subtitle">Private community management dashboard.</p>
+<div class="admin-box" id="loginBox" style="display:none"><h3 style="font:700 18px Orbitron;margin-bottom:10px">ADMIN LOGIN</h3><p class="small-note" style="margin-bottom:20px">Sign in with your authorized admin account.</p><form id="adminLoginForm"><div class="form-group"><label for="adminEmail">Admin email</label><input type="email" id="adminEmail" autocomplete="username" required></div><div class="form-group"><label for="adminPassword">Password</label><input type="password" id="adminPassword" autocomplete="current-password" required></div><button class="submit-btn" id="loginBtn">SIGN IN</button></form><div class="admin-message" id="loginMessage" role="status"></div></div>
+<div class="admin-box" id="adminDashboard" style="display:none"><div class="admin-grid"><div class="admin-stat"><strong id="adminTotal">—</strong><span>TOTAL REGISTERED MEMBERS</span></div><div class="admin-stat"><strong id="adminApproved">—</strong><span>MEMBERS WHO CONSENTED TO CONTACT SHARING</span></div></div><div class="admin-actions"><button class="btn btn-secondary" id="refreshAdmin">↻ REFRESH STATS</button><button class="btn btn-primary" id="downloadVcf">↓ DOWNLOAD APPROVED CONTACTS</button></div><p class="small-note" style="margin-top:14px">The contact file includes only members who explicitly agreed to contact sharing. Keep it private and use it only for the stated community purpose.</p><div class="admin-message" id="adminMessage" role="status"></div></div>
+</div></section>
+<footer><div class="container">Powered by <strong>ALPHA</strong><br>ALPHA STATUS BOOST © 2026. All rights reserved.</div></footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/intl-tel-input@25.3.1/build/js/intlTelInput.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+"use strict";
+const SUPABASE_URL="https://xhkcoxruwgqbztclxvvz.supabase.co";
+const SUPABASE_KEY="sb_publishable_jJqVPXMctpTwqrX2OEPTxw_zZuXkPu5";
+const ADMIN_EMAIL="alexiomhungu9@gmail.com";
+const ADMIN_UID="68c2a548-b92b-406f-ae9a-4ae556c048af";
+const MEMBER_TARGET=200;
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+const $=id=>document.getElementById(id);
+const publicView=$("publicView"),adminView=$("adminView"),navTabs=$("navTabs");
+const isAdminRoute=()=>new URLSearchParams(location.search).get("admin")==="login";
+async function verifyAdmin(){
+ const {data:{session},error}=await db.auth.getSession();
+ if(error||!session?.user)return false;
+ if(session.user.id!==ADMIN_UID||(session.user.email||"").toLowerCase()!==ADMIN_EMAIL){await db.auth.signOut();return false;}
+ return true;
+}
+function showPublic(){
+ publicView.style.display="";adminView.style.display="none";
+ $("publicTab").classList.add("active");$("adminTab").classList.remove("active");$("publicStatus").style.display="flex";window.scrollTo({top:0,behavior:"smooth"});
+}
+function showLogin(){
+ publicView.style.display="none";adminView.style.display="block";$("publicStatus").style.display="none";
+ $("loginBox").style.display="block";$("adminDashboard").style.display="none";navTabs.style.display="none";
+}
+async function showAdmin(){
+ if(!await verifyAdmin()){showLogin();return;}
+ publicView.style.display="none";adminView.style.display="block";$("publicStatus").style.display="none";
+ $("loginBox").style.display="none";$("adminDashboard").style.display="block";
+ $("adminTab").classList.add("active");$("publicTab").classList.remove("active");window.scrollTo({top:0,behavior:"smooth"});loadAdminData();
+}
+async function initAccess(){
+ if(await verifyAdmin()){navTabs.style.display="flex";if(isAdminRoute())showAdmin();else showPublic();}
+ else{navTabs.style.display="none";if(isAdminRoute())showLogin();else{publicView.style.display="";adminView.style.display="none";}}
+}
+$("publicTab").addEventListener("click",showPublic);
+$("adminTab").addEventListener("click",showAdmin);
+$("logoutTab").addEventListener("click",async()=>{await db.auth.signOut();navTabs.style.display="none";history.replaceState({},"",location.pathname);publicView.style.display="";adminView.style.display="none";});
+db.auth.onAuthStateChange((_event,session)=>{setTimeout(async()=>{if(session?.user&&await verifyAdmin()){navTabs.style.display="flex";if(isAdminRoute())showAdmin();}else{navTabs.style.display="none";if(isAdminRoute())showLogin();}},0);});
+initAccess();
+
+// Public aggregate counter only. No member rows are exposed.
+async function updateMemberCount(){
+ try{
+  const {data,error}=await db.rpc("get_member_count");if(error)throw error;
+  const total=Number(data);if(!Number.isFinite(total))throw Error("Invalid count");
+  const pct=Math.min(100,total/MEMBER_TARGET*100);
+  $("registeredCount").textContent=total;$("remainingCount").textContent=Math.max(0,MEMBER_TARGET-total);
+  $("progressFill").style.width=pct+"%";
+  $("progressLabel").textContent=total>=MEMBER_TARGET?"Our first 200-member milestone has been reached!":pct.toFixed(1)+"% of our first target completed";
+ }catch(e){console.error(e);$("registeredCount").textContent="—";$("remainingCount").textContent="—";$("progressLabel").textContent="Unable to load the member count. Please refresh.";}
+}
+updateMemberCount();
+
+// International number picker
+const phoneInput=$("phone"),countryHint=$("countryHint");
+const iti=window.intlTelInput(phoneInput,{
+ initialCountry:"auto",separateDialCode:true,nationalMode:true,allowDropdown:true,countrySearch:true,
+ preferredCountries:["zw","za","ng","ke","tz","gh","zm","bw","mw","us","gb"],
+ geoIpLookup:callback=>fetch("https://ipapi.co/json/").then(r=>{if(!r.ok)throw Error();return r.json();}).then(d=>callback(d?.country_code?.toLowerCase()||"zw")).catch(()=>callback("zw")),
+ loadUtils:()=>import("https://cdn.jsdelivr.net/npm/intl-tel-input@25.3.1/build/js/utils.js")
+});
+function countryText(){const c=iti.getSelectedCountryData();countryHint.textContent=c?.iso2?`Selected country: ${c.name} (+${c.dialCode}). You can change it.`:"Choose your country and enter your number.";}
+phoneInput.addEventListener("countrychange",countryText);setTimeout(countryText,1200);
+
+// Registration: insert only; deliberately do not use .select().
+function showMessage(text,type){$("message").textContent=text;$("message").className=type;$("message").style.display="block";}
+$("registrationForm").addEventListener("submit",async e=>{
+ e.preventDefault();
+ const name=$("displayName").value.trim(),email=$("email").value.trim().toLowerCase();
+ if(name.length<2||name.length>40)return showMessage("Your display name must contain between 2 and 40 characters.","error");
+ if(email&&!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email))return showMessage("Please enter a valid email address or leave it empty.","error");
+ if(!phoneInput.value.trim()||!iti.isValidNumber())return showMessage("Please enter a valid phone number for your selected country.","error");
+ if(!$("registrationConsent").checked)return showMessage("Please agree to the registration terms.","error");
+ $("submitBtn").disabled=true;$("submitBtn").textContent="REGISTERING...";$("message").style.display="none";$("groupInvite").style.display="none";
+ try{
+  const {error}=await db.from("members").insert([{display_name:name,email:email||null,phone:iti.getNumber(),contact_sharing:$("sharingConsent").checked}]);
+  if(error){console.error(error);showMessage(error.code==="23505"?"This phone number is already registered.":"Registration failed. Please try again later.","error");return;}
+  showMessage("✓ Registration successfully submitted! Welcome to Alpha Status Boost.","success");
+  $("groupInvite").style.display="block";$("registrationForm").reset();await updateMemberCount();
+  $("groupInvite").scrollIntoView({behavior:"smooth",block:"center"});
+ }catch(err){console.error(err);showMessage("Something went wrong. Check your internet connection and try again.","error");}
+ finally{$("submitBtn").disabled=false;$("submitBtn").textContent="REGISTER NOW";}
+});
+
+// Login: exact admin email is checked before attempting Supabase auth; UID is checked after.
+function adminMessage(id,text,type){const el=$(id);el.textContent=text;el.className="admin-message "+type;el.style.display="block";}
+$("adminLoginForm").addEventListener("submit",async e=>{
+ e.preventDefault();const email=$("adminEmail").value.trim().toLowerCase(),password=$("adminPassword").value;
+ if(email!==ADMIN_EMAIL)return adminMessage("loginMessage","This account is not authorized for admin access.","error");
+ $("loginBtn").disabled=true;$("loginBtn").textContent="SIGNING IN...";$("loginMessage").style.display="none";
+ try{
+  const {data,error}=await db.auth.signInWithPassword({email,password});if(error)throw error;
+  if(data.user?.id!==ADMIN_UID||(data.user.email||"").toLowerCase()!==ADMIN_EMAIL){await db.auth.signOut();throw Error("This account is not registered as the authorized administrator.");}
+  navTabs.style.display="flex";history.replaceState({},"",location.pathname);await showAdmin();
+ }catch(err){adminMessage("loginMessage",err.message||"Login failed. Check your details and try again.","error");}
+ finally{$("loginBtn").disabled=false;$("loginBtn").textContent="SIGN IN";$("adminPassword").value="";}
+});
+
+// This RPC checks auth.uid() against public.admin_users and returns opted-in contacts only.
+let approvedContacts=[];
+async function loadAdminData(){
+ $("adminTotal").textContent="…";$("adminApproved").textContent="…";$("adminMessage").style.display="none";
+ try{
+  if(!await verifyAdmin())throw Error("Admin session expired. Please sign in again.");
+  const [count,contacts]=await Promise.all([db.rpc("get_member_count"),db.rpc("get_admin_contacts")]);
+  if(count.error)throw count.error;if(contacts.error)throw contacts.error;
+  const n=Number(count.data);approvedContacts=Array.isArray(contacts.data)?contacts.data:[];
+  $("adminTotal").textContent=Number.isFinite(n)?n:"—";$("adminApproved").textContent=approvedContacts.length;
+ }catch(err){
+  console.error(err);$("adminTotal").textContent="—";$("adminApproved").textContent="—";adminMessage("adminMessage",err.message||"Could not load admin data.","error");
+  if(/session|authorized|not authorized/i.test(err.message||"")){await db.auth.signOut();navTabs.style.display="none";showLogin();}
+ }
+}
+$("refreshAdmin").addEventListener("click",loadAdminData);
+function vcfEscape(s){return String(s??"").replace(/\\/g,"\\\\").replace(/\n/g,"\\n").replace(/,/g,"\\,").replace(/;/g,"\\;");}
+$("downloadVcf").addEventListener("click",()=>{
+ if(!approvedContacts.length)return adminMessage("adminMessage","There are no approved contacts to export yet.","error");
+ const content=approvedContacts.map(m=>{const name=vcfEscape("𖤐 "+(m.display_name||"Alpha Member"));const phone=String(m.phone||"").replace(/[^\\d+]/g,"");return ["BEGIN:VCARD","VERSION:3.0","N:"+name+";;;;","FN:"+name,"TEL;TYPE=CELL:"+phone,"END:VCARD"].join("\r\n");}).join("\r\n")+"\\r\\n";
+ const blob=new Blob([content],{type:"text/vcard;charset=utf-8"}),url=URL.createObjectURL(blob),a=document.createElement("a");
+ a.href=url;a.download="ALPHA_STATUS_NETWORK.vcf";document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
+ adminMessage("adminMessage","Contact file downloaded. It contains only members who agreed to contact sharing.","success");
+});
+
+// Animated particle background
+if(window.THREE){try{
+ const canvas=$("particles"),scene=new THREE.Scene(),camera=new THREE.PerspectiveCamera(75,innerWidth/innerHeight,.1,1000);
+ const renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(innerWidth,innerHeight);camera.position.z=5;
+ const count=900,pos=new Float32Array(count*3);for(let i=0;i<pos.length;i+=3){pos[i]=(Math.random()-.5)*18;pos[i+1]=(Math.random()-.5)*18;pos[i+2]=(Math.random()-.5)*12;}
+ const geo=new THREE.BufferGeometry();geo.setAttribute("position",new THREE.BufferAttribute(pos,3));
+ const particles=new THREE.Points(geo,new THREE.PointsMaterial({color:0xff4268,size:.025,transparent:true,opacity:.8}));scene.add(particles);
+ const shape=new THREE.Mesh(new THREE.IcosahedronGeometry(1.2,1),new THREE.MeshBasicMaterial({color:0x9b45ff,wireframe:true,transparent:true,opacity:.17}));shape.position.set(3,0,-2);scene.add(shape);
+ function animate(){requestAnimationFrame(animate);particles.rotation.y+=.00025;particles.rotation.x+=.0001;shape.rotation.x+=.001;shape.rotation.y+=.0015;renderer.render(scene,camera);}animate();
+ addEventListener("resize",()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,2));});
+}catch(err){console.error("Three.js background error:",err);}}
+</script></body></html>
