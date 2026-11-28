@@ -5,6 +5,10 @@
 <meta property="og:title" content="ALPHA STATUS BOOST — Join the Network">
 <meta property="og:description" content="Connect. Grow together. Join the Alpha Status Network community.">
 <meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#09070b">
+<meta name="robots" content="index,follow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Crect width=%22100%22 height=%22100%22 rx=%2222%22 fill=%22%2309070b%22/%3E%3Cpath d=%22M50 12 90 86H10Z%22 fill=%22none%22 stroke=%22%23ff3158%22 stroke-width=%228%22/%3E%3Cpath d=%22M34 61h32%22 stroke=%22%23fff%22 stroke-width=%227%22/%3E%3C/svg%3E">
 <title>ALPHA STATUS BOOST — Join the Network</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Orbitron:wght@500;600;700;800&display=swap" rel="stylesheet">
@@ -81,17 +85,50 @@ section{padding:88px 0}.intro-strip{border-bottom:1px solid #ffffff10;padding:75
 body.drawer-open{overflow:hidden}
 @media(max-width:680px){.site-header .nav{min-height:68px;flex-wrap:nowrap;padding:12px 0}.brand-side{gap:11px}.menu-toggle{width:39px;height:39px}.header-right{width:auto;justify-content:flex-end}.status{font-size:8px}.logo{font-size:13px}.logo-sub{font-size:6px}}
 @media(prefers-reduced-motion:reduce){.site-drawer,.menu-toggle span,.drawer-links a{transition:none}}
+
+/* V5 — ALPHA FUTURE EXPERIENCE */
+.hero-art{isolation:isolate;perspective:1000px}
+#alphaGlobe{position:absolute;inset:0;width:100%;height:100%;z-index:1;display:block;pointer-events:none}
+.hero-art .orbit{z-index:2;pointer-events:none}
+.hero-art .hero-core{z-index:4;backdrop-filter:blur(5px)}
+.hero-art .orbit-node{z-index:5}
+.hero-art .art-label{z-index:5}
+.hero:before{content:"";position:absolute;inset:auto 0 0;height:170px;background:linear-gradient(transparent,#09070b);z-index:0;pointer-events:none}
+.future-section{position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 0%,#67233b22,transparent 55%),#0b090e;border-top:1px solid #ffffff0d;border-bottom:1px solid #ffffff0d}
+.future-section:before{content:"";position:absolute;width:420px;height:420px;right:-220px;top:10%;border:1px solid #ff66851a;border-radius:50%;box-shadow:0 0 0 35px #ff668507,0 0 0 70px #ff668505;pointer-events:none}
+.future-heading{text-align:center;max-width:720px;margin:0 auto 42px;position:relative}
+.future-heading .micro-label{justify-content:center}
+.future-heading h2{font:800 clamp(28px,5vw,48px)/1.15 Orbitron;letter-spacing:-.045em;margin:20px 0 14px}
+.future-heading h2 span{background:linear-gradient(90deg,#ff7891,#c19aff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.future-heading p{color:#a99eaa;font-size:12px;line-height:1.9}
+.future-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;position:relative}
+.future-card{min-height:220px;padding:25px;background:linear-gradient(145deg,#1b121d,#100d14);border:1px solid #ffffff15;border-radius:10px;position:relative;overflow:hidden;transition:transform .3s,border-color .3s}
+.future-card:hover{transform:translateY(-6px);border-color:#ed6c8b77}
+.future-card:after{content:"";position:absolute;width:130px;height:130px;right:-65px;bottom:-70px;border:1px solid #e45b7d30;border-radius:50%;box-shadow:0 0 0 16px #e45b7d08,0 0 0 32px #e45b7d05}
+.future-index{font:700 10px Orbitron;color:#e47b96;letter-spacing:.16em}
+.future-card h3{font:700 16px Orbitron;margin:28px 0 10px}
+.future-card p{max-width:280px;color:#a99eaa;font-size:11px;line-height:1.9}
+.future-tag{display:inline-block;margin-top:18px;padding:6px 9px;border:1px solid #b98bff44;border-radius:3px;color:#c5a8f5;font-size:8px;font-weight:800;letter-spacing:.13em}
+.promise-band{padding:34px 0;background:linear-gradient(90deg,#24111b,#17101c);border-top:1px solid #ff789022;border-bottom:1px solid #ff789022}
+.promise-inner{display:flex;align-items:center;justify-content:space-between;gap:28px}
+.promise-inner strong{font:700 13px Orbitron;color:#f1dce5;letter-spacing:.04em}
+.promise-inner p{max-width:650px;color:#b7aab7;font-size:10px;line-height:1.9}
+.status-checking{color:#d8c1d0!important}.status-checking .status-dot{background:#b58af0!important;box-shadow:0 0 12px #b58af0!important}
+@media(max-width:680px){.future-grid{grid-template-columns:1fr}.future-card{min-height:unset}.future-card h3{margin-top:19px}.promise-inner{align-items:flex-start;flex-direction:column;gap:10px}.hero-art{height:300px}}
+@media(prefers-reduced-motion:reduce){.future-card{transition:none}.future-card:hover{transform:none}}
 </style></head><body>
 <canvas id="particles"></canvas>
-<header class="site-header"><div class="container nav"><div class="brand-side"><button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation menu" aria-controls="siteDrawer" aria-expanded="false"><span></span><span></span><span></span></button><a class="logo" href="#home" aria-label="Alpha Status Boost home">ALPHA<span class="logo-mark">/</span><span class="logo-sub">STATUS BOOST</span></a></div><div class="header-right"><div class="status" id="publicStatus"><span class="status-dot"></span>Registration Open</div></div>
+<header class="site-header"><div class="container nav"><div class="brand-side"><button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation menu" aria-controls="siteDrawer" aria-expanded="false"><span></span><span></span><span></span></button><a class="logo" href="#home" aria-label="Alpha Status Boost home">ALPHA<span class="logo-mark">/</span><span class="logo-sub">STATUS BOOST</span></a></div><div class="header-right"><div class="status status-checking" id="publicStatus"><span class="status-dot"></span>Checking status...</div></div>
 <nav class="nav-tabs" id="navTabs"><button class="tab-btn active" id="publicTab">PUBLIC</button><button class="tab-btn" id="adminTab">𖤐 ADMIN PANEL</button><button class="tab-btn" id="logoutTab">LOG OUT</button></nav></div></header>
-<div class="drawer-backdrop" id="drawerBackdrop" hidden></div><aside class="site-drawer" id="siteDrawer" aria-label="Main navigation" aria-hidden="true"><div class="drawer-head"><span>EXPLORE <b>ALPHA</b></span><button type="button" id="drawerClose" aria-label="Close navigation menu">×</button></div><div class="drawer-links"><a href="#home"><span>01</span> Home <i>↗</i></a><a href="#community"><span>02</span> Community <i>↗</i></a><a href="#progress"><span>03</span> Network progress <i>↗</i></a><a href="#referralCentre"><span>04</span> Referral Centre <i>↗</i></a><a href="#register"><span>05</span> Join the network <i>↗</i></a><a href="#guidelines"><span>06</span> Guidelines <i>↗</i></a><a href="#privacy"><span>07</span> Privacy <i>↗</i></a><a href="#faq"><span>08</span> FAQs <i>↗</i></a></div><div class="drawer-foot">CONNECT. GROW TOGETHER.<small>ALPHA STATUS BOOST · 2026</small></div></aside>
+<div class="drawer-backdrop" id="drawerBackdrop" hidden></div><aside class="site-drawer" id="siteDrawer" aria-label="Main navigation" aria-hidden="true"><div class="drawer-head"><span>EXPLORE <b>ALPHA</b></span><button type="button" id="drawerClose" aria-label="Close navigation menu">×</button></div><div class="drawer-links"><a href="#home"><span>01</span> Home <i>↗</i></a><a href="#community"><span>02</span> Community <i>↗</i></a><a href="#progress"><span>03</span> Network progress <i>↗</i></a><a href="#future"><span>04</span> The future <i>↗</i></a><a href="#referralCentre"><span>05</span> Referral Centre <i>↗</i></a><a href="#register"><span>06</span> Join the network <i>↗</i></a><a href="#guidelines"><span>07</span> Guidelines <i>↗</i></a><a href="#privacy"><span>08</span> Privacy <i>↗</i></a><a href="#faq"><span>09</span> FAQs <i>↗</i></a></div><div class="drawer-foot">CONNECT. GROW TOGETHER.<small>ALPHA STATUS BOOST · 2026</small></div></aside>
 <main id="publicView">
 <div class="container" id="publicAnnouncement" style="display:none;padding-top:18px"><div class="notice"><strong id="announcementTitle"></strong><div id="announcementBody"></div></div></div>
-<section class="hero" id="home"><div class="hero-grid" aria-hidden="true"></div><div class="container hero-layout"><div class="hero-content"><div class="eyebrow"><span class="eyebrow-line"></span> THE ALPHA COMMUNITY <span class="eyebrow-line"></span></div><div class="hero-kicker">A NETWORK BUILT TO CONNECT</div><h1>YOUR PEOPLE.<br><span class="highlight">YOUR NETWORK.</span></h1><p>One community. Real connections. Join Alpha Status Network, connect with members and invite others to grow alongside you.</p><div class="hero-buttons"><a href="#register" class="btn btn-primary">JOIN THE NETWORK <span>↗</span></a><a href="#community" class="btn btn-secondary">DISCOVER ALPHA</a></div><div class="hero-proof"><span><i></i> Simple registration</span><span><i></i> Personal invite link</span><span><i></i> Member-first experience</span></div></div><div class="hero-art" aria-label="Abstract Alpha network graphic"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="orbit orbit-three"></div><div class="hero-core"><span class="core-symbol">A</span><span class="core-caption">ALPHA<br>NETWORK</span></div><div class="orbit-node node-one">✦</div><div class="orbit-node node-two">A</div><div class="orbit-node node-three">↗</div><div class="art-label label-top">CONNECT / 001</div><div class="art-label label-bottom">GROW TOGETHER — EST. 2026</div></div></div><div class="hero-bottom container"><span>BUILT FOR COMMUNITY</span><span class="hero-bottom-line"></span><span>SCROLL TO EXPLORE ↓</span></div></section>
+<section class="hero" id="home"><div class="hero-grid" aria-hidden="true"></div><div class="container hero-layout"><div class="hero-content"><div class="eyebrow"><span class="eyebrow-line"></span> THE ALPHA COMMUNITY <span class="eyebrow-line"></span></div><div class="hero-kicker">A NETWORK BUILT TO CONNECT</div><h1>YOUR PEOPLE.<br><span class="highlight">YOUR NETWORK.</span></h1><p>One community. Real connections. Join Alpha Status Network, connect with members and invite others to grow alongside you.</p><div class="hero-buttons"><a href="#register" class="btn btn-primary">JOIN THE NETWORK <span>↗</span></a><a href="#community" class="btn btn-secondary">DISCOVER ALPHA</a></div><div class="hero-proof"><span><i></i> Simple registration</span><span><i></i> Personal invite link</span><span><i></i> Member-first experience</span></div></div><div class="hero-art" aria-label="Animated three-dimensional Alpha network globe"><canvas id="alphaGlobe" aria-hidden="true"></canvas><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="orbit orbit-three"></div><div class="hero-core"><span class="core-symbol">A</span><span class="core-caption">ALPHA<br>NETWORK</span></div><div class="orbit-node node-one">✦</div><div class="orbit-node node-two">A</div><div class="orbit-node node-three">↗</div><div class="art-label label-top">CONNECT / 001</div><div class="art-label label-bottom">GROW TOGETHER — EST. 2026</div></div></div><div class="hero-bottom container"><span>BUILT FOR COMMUNITY</span><span class="hero-bottom-line"></span><span>SCROLL TO EXPLORE ↓</span></div></section>
 <section class="intro-strip" id="community"><div class="container intro-grid"><div><span class="micro-label">01 / THE IDEA</span><h2>A BETTER WAY<br>TO <span>STAY CONNECTED.</span></h2></div><p>Alpha Status Network brings people together through a simple community registration and invitation system. Join, get your personal referral code and invite people who would like to be part of the network.</p><a href="#register" class="text-link">BECOME A MEMBER <span>↗</span></a></div></section>
 <section id="progress"><div class="container"><h2 class="section-title">COMMUNITY PROGRESS</h2><p class="section-subtitle">Our first milestone: 200 registered members.</p><div class="progress-card"><div class="progress-heading">THE ROAD TO 200</div><div class="stats"><div class="stat"><strong id="registeredCount">...</strong><span>REGISTERED</span></div><div class="stat"><strong id="remainingCount">...</strong><span>REMAINING</span></div><div class="stat"><strong id="targetCount">200</strong><span>TARGET</span></div></div><div class="progress-track"><div class="progress-fill" id="progressFill"></div></div><div class="progress-label" id="progressLabel">Loading community progress...</div><div class="counter-note">Live registration count</div></div></div></section>
 <section class="referral-banner"><div class="container referral-banner-inner"><div><span class="micro-label">YOUR NETWORK STARTS HERE</span><h2>GOOD CONNECTIONS<br><span>ARE WORTH SHARING.</span></h2><p>Already a member? Open your Referral Centre to find your personal invite link.</p></div><a href="#referralCentre" class="btn btn-primary">OPEN REFERRAL CENTRE <span>↗</span></a></div></section>
+<section class="future-section" id="future"><div class="container"><div class="future-heading"><span class="micro-label">03 / THE ROAD AHEAD</span><h2>THE NETWORK IS<br><span>ONLY THE BEGINNING.</span></h2><p>We are exploring ideas that could make the community more useful over time. These are future directions, not promises of features that are already available.</p></div><div class="future-grid"><article class="future-card"><span class="future-index">VISION / 001</span><h3>ALPHA CONNECT</h3><p>Explore better ways for members to discover community updates and connect with one another.</p><span class="future-tag">FUTURE CONCEPT</span></article><article class="future-card"><span class="future-index">VISION / 002</span><h3>ALPHA INSIGHTS</h3><p>Clear, privacy-conscious views of community activity and genuine network growth.</p><span class="future-tag">FUTURE CONCEPT</span></article><article class="future-card"><span class="future-index">VISION / 003</span><h3>ALPHA FUTURE</h3><p>New digital tools shaped by member feedback, practical needs and responsible development.</p><span class="future-tag">FUTURE CONCEPT</span></article></div></div></section>
+<div class="promise-band"><div class="container promise-inner"><strong>BUILT ON REAL CONNECTIONS.</strong><p>No guaranteed status views, artificial member counts or overnight-success promises. We aim to grow through clear information, genuine participation and respect for every member.</p></div></div>
 <section id="about" class="steps-section"><div class="container"><div class="section-heading"><span class="micro-label">02 / GET STARTED</span><h2 class="section-title">THREE STEPS.<br><span class="gradient-text">ONE COMMUNITY.</span></h2><p class="section-subtitle">Getting started is straightforward. No complicated setup.</p></div><div class="cards"><div class="card step-card"><div class="step-top"><span>01</span><span class="step-icon">↗</span></div><h3>Register</h3><p>Share your WhatsApp display name and phone number, choose a private referral PIN and review the contact-list notice.</p><div class="step-line"></div></div><div class="card step-card"><div class="step-top"><span>02</span><span class="step-icon">◎</span></div><h3>Get connected</h3><p>After registration, use the invitation to join Alpha Status Network and take part in the community.</p><div class="step-line"></div></div><div class="card step-card"><div class="step-top"><span>03</span><span class="step-icon">⌁</span></div><h3>Invite others</h3><p>Access your Referral Centre with your phone number and PIN. Share your personal link with people who want to join.</p><div class="step-line"></div></div></div></div></section>
 <section id="register"><div class="container register-section"><h2 class="section-title">JOIN THE COMMUNITY</h2><p class="section-subtitle">Complete the form below to register.</p><div class="form-box">
 <form id="registrationForm">
@@ -150,7 +187,7 @@ body.drawer-open{overflow:hidden}
 <p class="small-note" style="margin-top:14px">Visitor analytics use random browser identifiers and session counts. They do not collect visitor names, phone numbers, email addresses, or IP addresses. Contact exports include members who agreed to the contact-list notice during registration.</p>
 <div class="admin-message" id="adminMessage" role="status"></div></div>
 </div></section>
-<footer class="site-footer"><div class="container footer-main"><a class="logo" href="#home">ALPHA<span class="logo-mark">/</span><span class="logo-sub">STATUS BOOST</span></a><p>CONNECT. GROW TOGETHER.</p><div class="footer-links"><a href="#community">About</a><a href="#guidelines">Guidelines</a><a href="#privacy">Privacy</a><a href="#faq">FAQs</a><a href="#register">Register</a></div></div><div class="container footer-bottom"><span>© 2026 ALPHA STATUS BOOST. ALL RIGHTS RESERVED.</span><span>POWERED BY <strong>ALPHA</strong></span></div></footer>
+<footer class="site-footer"><div class="container footer-main"><a class="logo" href="#home">ALPHA<span class="logo-mark">/</span><span class="logo-sub">STATUS BOOST</span></a><p>CONNECT. GROW TOGETHER.</p><div class="footer-links"><a href="#community">About</a><a href="#future">The future</a><a href="#guidelines">Guidelines</a><a href="#privacy">Privacy</a><a href="#faq">FAQs</a><a href="#register">Register</a></div></div><div class="container footer-bottom"><span>© 2026 ALPHA STATUS BOOST. ALL RIGHTS RESERVED.</span><span>POWERED BY <strong>ALPHA</strong></span></div></footer>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://cdn.jsdelivr.net/npm/intl-tel-input@25.3.1/build/js/intlTelInput.min.js"></script>
@@ -228,7 +265,7 @@ async function updateMemberCount(){
 }
 updateMemberCount();
 loadPublicAnnouncement();
-(async()=>{try{const {data,error}=await db.rpc("get_public_site_config");if(error)throw error;const open=!!data.registration_open;const target=Number(data.member_target)||MEMBER_TARGET;currentMemberTarget=target;$("targetCount").textContent=target;await updateMemberCount();const submit=$("submitBtn");if(!open){submit.disabled=true;submit.textContent="REGISTRATION CLOSED";$("publicStatus").innerHTML='<span class="status-dot" style="background:#ff244c"></span>Registration Closed';$("progressLabel").textContent="Registrations are currently closed.";}else{$("publicStatus").innerHTML='<span class="status-dot"></span>Registration Open';}}catch(e){console.warn("Site settings unavailable",e)}})();
+(async()=>{try{const {data,error}=await db.rpc("get_public_site_config");if(error)throw error;const open=!!data.registration_open;const target=Number(data.member_target)||MEMBER_TARGET;currentMemberTarget=target;$("targetCount").textContent=target;await updateMemberCount();const submit=$("submitBtn");if(!open){submit.disabled=true;submit.textContent="REGISTRATION CLOSED";$("publicStatus").innerHTML='<span class="status-dot" style="background:#ff244c"></span>Registration Closed';$("progressLabel").textContent="Registrations are currently closed.";}else{$("publicStatus").innerHTML='<span class="status-dot"></span>Registration Open';}}catch(e){console.warn("Site settings unavailable",e);$("publicStatus").className="status status-checking";$("publicStatus").innerHTML='<span class="status-dot"></span>STATUS UNAVAILABLE';$("progressLabel").textContent="We could not verify registration status. Please refresh before registering.";$("submitBtn").disabled=true;$("submitBtn").textContent="STATUS CHECK UNAVAILABLE";}})();
 
 // International number picker
 const phoneInput=$("phone"),countryHint=$("countryHint");
@@ -398,6 +435,45 @@ $("downloadVcf").addEventListener("click",async()=>{
  try{await db.rpc("log_admin_event",{p_action:"Downloaded VCF contacts",p_details:`Exported ${approvedContacts.length} consented contacts`});}catch(e){console.warn("Could not log VCF export",e);}
  adminMessage("adminMessage","Contact file downloaded. It contains members who agreed to the contact-list notice.","success");
 });
+
+// V5 three-dimensional network globe. Falls back to the CSS artwork if WebGL is unavailable.
+(()=>{
+ const canvas=document.getElementById("alphaGlobe");
+ if(!canvas||!window.THREE)return;
+ try{
+  const reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const scene=new THREE.Scene();
+  const camera=new THREE.PerspectiveCamera(38,1,.1,100);
+  camera.position.set(0,0,6.2);
+  const renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:true,powerPreference:"low-power"});
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.5));
+  const group=new THREE.Group();scene.add(group);
+  const globe=new THREE.Mesh(new THREE.SphereGeometry(1.28,48,36),new THREE.MeshPhongMaterial({color:0x351522,emissive:0x260b18,shininess:75,transparent:true,opacity:.82}));group.add(globe);
+  const wire=new THREE.Mesh(new THREE.IcosahedronGeometry(1.31,2),new THREE.MeshBasicMaterial({color:0xff5478,wireframe:true,transparent:true,opacity:.19}));group.add(wire);
+  const points=[],positions=[];const total=360;
+  for(let i=0;i<total;i++){
+   const y=1-(i/(total-1))*2, radius=Math.sqrt(1-y*y), angle=Math.PI*(3-Math.sqrt(5))*i;
+   const v=new THREE.Vector3(Math.cos(angle)*radius*1.295,y*1.295,Math.sin(angle)*radius*1.295);points.push(v);positions.push(v.x,v.y,v.z);
+  }
+  const pointGeo=new THREE.BufferGeometry();pointGeo.setAttribute("position",new THREE.Float32BufferAttribute(positions,3));
+  group.add(new THREE.Points(pointGeo,new THREE.PointsMaterial({color:0xff9aae,size:.025,transparent:true,opacity:.9,sizeAttenuation:true})));
+  const linePositions=[];
+  for(let i=0;i<points.length;i+=7){const j=(i+31)%points.length;linePositions.push(points[i].x,points[i].y,points[i].z,points[j].x,points[j].y,points[j].z);}
+  const lineGeo=new THREE.BufferGeometry();lineGeo.setAttribute("position",new THREE.Float32BufferAttribute(linePositions,3));
+  group.add(new THREE.LineSegments(lineGeo,new THREE.LineBasicMaterial({color:0xb47bff,transparent:true,opacity:.25})));
+  const ringMat=new THREE.MeshBasicMaterial({color:0xff6c8c,transparent:true,opacity:.3,side:THREE.DoubleSide});
+  const ring=new THREE.Mesh(new THREE.TorusGeometry(1.72,.006,6,120),ringMat);ring.rotation.set(.8,.35,.25);group.add(ring);
+  const ring2=new THREE.Mesh(new THREE.TorusGeometry(1.85,.004,6,120),new THREE.MeshBasicMaterial({color:0x9d72ff,transparent:true,opacity:.2,side:THREE.DoubleSide}));ring2.rotation.set(1.25,-.4,.7);group.add(ring2);
+  scene.add(new THREE.AmbientLight(0xffffff,.8));const light=new THREE.PointLight(0xff6688,1.7,12);light.position.set(3,2,4);scene.add(light);
+  let w=1,h=1,frame=0,visible=true;const pointer={x:0,y:0};
+  function resize(){const rect=canvas.parentElement.getBoundingClientRect();w=Math.max(1,rect.width);h=Math.max(1,rect.height);renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}
+  resize();const ro=new ResizeObserver(resize);ro.observe(canvas.parentElement);
+  canvas.parentElement.addEventListener("pointermove",e=>{const r=canvas.getBoundingClientRect();pointer.x=((e.clientX-r.left)/r.width-.5)*.25;pointer.y=((e.clientY-r.top)/r.height-.5)*.18;},{passive:true});
+  document.addEventListener("visibilitychange",()=>{visible=!document.hidden;});
+  function animate(){frame=requestAnimationFrame(animate);if(!visible)return;if(!reduced){group.rotation.y+=.0018;group.rotation.x+=.00045;ring.rotation.z+=.0012;ring2.rotation.y-=.0008;group.rotation.y+=pointer.x*.0004;group.rotation.x+=pointer.y*.0004;}renderer.render(scene,camera);}
+  animate();
+ }catch(error){console.warn("3D globe unavailable; using fallback artwork.",error);}
+})();
 
 // Animated particle background
 if(window.THREE){try{
