@@ -1,6 +1,6 @@
-
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,11 +8,16 @@
 
 <title>ALPHA STATUS BOOST | 3026</title>
 
+<meta name="description" content="The next generation of WhatsApp status networking. Join the Alpha Status Boost network.">
+
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
+
 * {
     margin: 0;
     padding: 0;
@@ -26,6 +31,10 @@
     --bg: #05050c;
 }
 
+html {
+    scroll-behavior: smooth;
+}
+
 body {
     background: var(--bg);
     color: white;
@@ -37,6 +46,7 @@ body {
     position: fixed;
     inset: 0;
     z-index: -2;
+    pointer-events: none;
 }
 
 .overlay {
@@ -44,7 +54,7 @@ body {
     inset: 0;
     background:
     radial-gradient(circle at 50% 35%,
-    rgba(100, 30, 150, .12),
+    rgba(100,30,150,.12),
     transparent 45%);
     pointer-events: none;
     z-index: -1;
@@ -81,7 +91,7 @@ nav {
 /* HERO */
 
 .hero {
-    min-height: 590px;
+    min-height: 650px;
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -103,7 +113,7 @@ nav {
 
 h1 {
     font-family: 'Orbitron', sans-serif;
-    font-size: clamp(30px, 7vw, 66px);
+    font-size: clamp(35px, 8vw, 70px);
     line-height: 1.2;
     font-weight: 800;
 }
@@ -128,28 +138,31 @@ h1 span {
     margin-top: 20px;
 }
 
-/* 3D CORE */
+/* HOLOGRAM */
 
 .core-container {
-    width: 240px;
-    height: 240px;
+    width: 260px;
+    height: 260px;
     position: relative;
-    margin: 15px auto;
+    margin: 20px auto;
 }
 
 .core {
     position: absolute;
     inset: 25px;
     border-radius: 50%;
+
     background: radial-gradient(
         circle,
         rgba(255,23,79,.45),
         rgba(168,85,247,.15),
         transparent 70%
     );
+
     box-shadow:
         0 0 40px rgba(255,23,79,.35),
         0 0 90px rgba(168,85,247,.2);
+
     animation: pulse 3s infinite alternate;
 }
 
@@ -165,41 +178,60 @@ h1 span {
 .ring.two {
     inset: 0;
     border-color: rgba(255,23,79,.7);
-    transform: rotateX(65deg) rotateY(50deg);
     animation: rotate 12s linear infinite reverse;
 }
 
 .ring.three {
     inset: 30px;
     border-color: rgba(168,85,247,.8);
-    transform: rotateY(70deg);
     animation: rotate 7s linear infinite;
 }
 
 @keyframes rotate {
-    from { transform: rotate(0deg) rotateX(65deg); }
-    to { transform: rotate(360deg) rotateX(65deg); }
+    from {
+        transform: rotate(0deg) rotateX(65deg);
+    }
+
+    to {
+        transform: rotate(360deg) rotateX(65deg);
+    }
 }
 
 @keyframes pulse {
-    from { transform: scale(.85); opacity: .6; }
-    to { transform: scale(1.12); opacity: 1; }
+    from {
+        transform: scale(.85);
+        opacity: .6;
+    }
+
+    to {
+        transform: scale(1.12);
+        opacity: 1;
+    }
 }
 
-/* BUTTONS */
+/* BUTTON */
 
 .btn {
     display: inline-block;
-    padding: 16px 32px;
-    background: linear-gradient(100deg,#ff174f,#a855f7);
+    padding: 16px 25px;
+
+    background: linear-gradient(
+        100deg,
+        #ff174f,
+        #a855f7
+    );
+
     color: white;
     border: none;
     border-radius: 8px;
+
     font-family: 'Orbitron', sans-serif;
     font-size: 11px;
     letter-spacing: 2px;
-    text-decoration: none;
+
     cursor: pointer;
+    text-decoration: none;
+
     box-shadow: 0 0 25px rgba(255,23,79,.25);
     transition: .3s;
 }
@@ -209,11 +241,17 @@ h1 span {
     box-shadow: 0 0 35px rgba(168,85,247,.6);
 }
 
-/* NETWORK */
+.btn:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* SECTIONS */
 
 .section {
     padding: 55px 7%;
-    max-width: 1000px;
+    max-width: 1100px;
     margin: auto;
 }
 
@@ -228,6 +266,8 @@ h1 span {
     color: var(--cyan);
 }
 
+/* STATISTICS */
+
 .stats {
     display: grid;
     grid-template-columns: repeat(2,1fr);
@@ -236,10 +276,13 @@ h1 span {
 
 .card {
     padding: 25px 15px;
+
     background: rgba(255,255,255,.035);
     border: 1px solid rgba(255,255,255,.09);
+
     border-radius: 14px;
     text-align: center;
+
     backdrop-filter: blur(15px);
     transition: .3s;
 }
@@ -268,9 +311,12 @@ h1 span {
     max-width: 520px;
     margin: 40px auto 80px;
     padding: 30px 22px;
-    background: rgba(15,15,30,.85);
+
+    background: rgba(15,15,30,.9);
     border: 1px solid rgba(168,85,247,.3);
+
     border-radius: 18px;
+
     box-shadow: 0 0 50px rgba(168,85,247,.08);
 }
 
@@ -295,11 +341,14 @@ label {
     margin: 17px 0 9px;
 }
 
-input {
+input[type="text"],
+input[type="tel"] {
     width: 100%;
     padding: 15px;
+
     background: #090913;
     border: 1px solid #29293e;
+
     border-radius: 8px;
     color: white;
     outline: none;
@@ -314,8 +363,10 @@ input:focus {
     display: flex;
     gap: 10px;
     align-items: flex-start;
+
     font-size: 11px;
     line-height: 1.7;
+
     color: #9999ac;
     margin: 20px 0;
 }
@@ -323,10 +374,27 @@ input:focus {
 .consent input {
     width: auto;
     margin-top: 4px;
+    accent-color: var(--purple);
 }
 
-.register .btn {
-    width: 100%;
+.message {
+    text-align: center;
+    font-size: 12px;
+    line-height: 1.7;
+    margin-top: 18px;
+    min-height: 20px;
+}
+
+.success {
+    color: #00ffae;
+}
+
+.error {
+    color: #ff466d;
+}
+
+.info {
+    color: var(--cyan);
 }
 
 /* FOOTER */
@@ -334,7 +402,9 @@ input:focus {
 footer {
     padding: 30px 15px;
     text-align: center;
+
     border-top: 1px solid rgba(255,255,255,.08);
+
     color: #66667a;
     font-size: 11px;
     line-height: 2;
@@ -344,31 +414,50 @@ footer span {
     color: var(--red);
 }
 
+/* MOBILE */
+
 @media(min-width:700px) {
+
     .stats {
         grid-template-columns: repeat(4,1fr);
     }
 
     .hero {
-        min-height: 720px;
+        min-height: 750px;
     }
+
 }
+
 </style>
 </head>
 
 <body>
 
 <canvas id="space"></canvas>
+
 <div class="overlay"></div>
 
+<!-- NAVIGATION -->
+
 <nav>
-    <div class="logo">ALPHA<span>.</span></div>
-    <div class="nav-status">● SYSTEM ONLINE</div>
+
+    <div class="logo">
+        ALPHA<span>.</span>
+    </div>
+
+    <div class="nav-status">
+        ● SYSTEM ONLINE
+    </div>
+
 </nav>
+
+<!-- HERO -->
 
 <section class="hero">
 
-    <div class="badge">NEXT GENERATION NETWORK</div>
+    <div class="badge">
+        NEXT GENERATION NETWORK
+    </div>
 
     <h1>
         STATUS<br>
@@ -382,10 +471,15 @@ footer span {
     </p>
 
     <div class="core-container">
+
         <div class="core"></div>
+
         <div class="ring"></div>
+
         <div class="ring two"></div>
+
         <div class="ring three"></div>
+
     </div>
 
     <a href="#register" class="btn">
@@ -393,6 +487,8 @@ footer span {
     </a>
 
 </section>
+
+<!-- NETWORK -->
 
 <section class="section">
 
@@ -403,28 +499,42 @@ footer span {
     <div class="stats">
 
         <div class="card">
-            <h2 id="members">0000</h2>
+
+            <h2 id="members">—</h2>
+
             <p>REGISTERED MEMBERS</p>
+
         </div>
 
         <div class="card">
+
             <h2>24/7</h2>
+
             <p>NETWORK ACCESS</p>
+
         </div>
 
         <div class="card">
+
             <h2>3026</h2>
+
             <p>FUTURE TECHNOLOGY</p>
+
         </div>
 
         <div class="card">
+
             <h2>∞</h2>
+
             <p>CONNECTION POSSIBILITIES</p>
+
         </div>
 
     </div>
 
 </section>
+
+<!-- REGISTRATION -->
 
 <section class="section" id="register">
 
@@ -432,112 +542,218 @@ footer span {
 
         <h2>JOIN THE NETWORK</h2>
 
-        <p>Become part of the ALPHA ecosystem.</p>
+        <p>
+            Become part of the ALPHA ecosystem.
+        </p>
 
         <form id="joinForm">
 
-            <label>WHATSAPP DISPLAY NAME</label>
+            <label for="name">
+                WHATSAPP DISPLAY NAME
+            </label>
+
             <input
                 type="text"
                 id="name"
                 placeholder="Enter your name"
+                minlength="2"
                 maxlength="40"
+                autocomplete="name"
                 required
             >
 
-            <label>WHATSAPP NUMBER</label>
+            <label for="phone">
+                WHATSAPP NUMBER
+            </label>
+
             <input
                 type="tel"
                 id="phone"
-                placeholder="+263..."
-                maxlength="20"
+                placeholder="+263771234567"
+                maxlength="16"
+                autocomplete="tel"
                 required
             >
 
             <label class="consent">
-                <input type="checkbox" id="consent" required>
-                I agree to register and understand that my
-                number will only be shared in the downloadable
-                contact list with my explicit permission.
+
+                <input
+                    type="checkbox"
+                    id="registrationConsent"
+                    required
+                >
+
+                <span>
+                    I agree to register and understand that my
+                    information will be stored to operate this
+                    network. I can request removal of my details.
+                </span>
+
             </label>
 
-            <button class="btn" type="submit">
+            <label class="consent">
+
+                <input
+                    type="checkbox"
+                    id="sharingConsent"
+                >
+
+                <span>
+                    I separately agree that my display name and
+                    WhatsApp number may be included in a
+                    downloadable member contact list.
+                </span>
+
+            </label>
+
+            <button
+                class="btn"
+                type="submit"
+                id="submitBtn"
+            >
                 INITIALIZE REGISTRATION →
             </button>
 
         </form>
 
-        <p id="message" style="margin-top:18px;"></p>
+        <div
+            id="message"
+            class="message"
+            aria-live="polite"
+        ></div>
 
     </div>
 
 </section>
 
+<!-- FOOTER -->
+
 <footer>
-    <div>POWERED BY <span>ALPHA TECHNOLOGY</span></div>
-    <div>ALPHA STATUS BOOST © 2026</div>
-    <div>THE FUTURE STARTS HERE.</div>
+
+    <div>
+        POWERED BY <span>ALPHA TECHNOLOGY</span>
+    </div>
+
+    <div>
+        ALPHA STATUS BOOST © 2026
+    </div>
+
+    <div>
+        THE FUTURE STARTS HERE.
+    </div>
+
 </footer>
 
 <script>
 
-/* THREE.JS SPACE ENVIRONMENT */
+/* =================================
+   SUPABASE CONNECTION
+================================= */
+
+const SUPABASE_URL =
+"https://xhkcoxruwgqbztclxvvz.supabase.co";
+
+const SUPABASE_KEY =
+"sb_publishable_jJqVPXMctpTwqrX2OEPTxw_zZuXkPu5";
+
+const supabaseClient =
+window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY
+);
+
+console.log("ALPHA DATABASE INITIALIZED");
+
+
+/* =================================
+   THREE.JS SPACE ENVIRONMENT
+================================= */
+
+const canvas = document.getElementById("space");
 
 const scene = new THREE.Scene();
 
 const camera = new THREE.PerspectiveCamera(
     75,
-    window.innerWidth/window.innerHeight,
+    window.innerWidth / window.innerHeight,
     0.1,
     1000
 );
 
 const renderer = new THREE.WebGLRenderer({
-    canvas: document.getElementById('space'),
+    canvas: canvas,
     alpha: true,
     antialias: true
 });
 
-renderer.setSize(window.innerWidth,window.innerHeight);
-renderer.setPixelRatio(Math.min(window.devicePixelRatio,2));
+renderer.setSize(
+    window.innerWidth,
+    window.innerHeight
+);
+
+renderer.setPixelRatio(
+    Math.min(window.devicePixelRatio, 2)
+);
 
 camera.position.z = 5;
+
 
 /* PARTICLES */
 
 const geometry = new THREE.BufferGeometry();
 
 const count = 1800;
-const positions = new Float32Array(count*3);
 
-for(let i=0;i<count*3;i++){
-    positions[i] = (Math.random()-.5)*25;
+const positions = new Float32Array(count * 3);
+
+for (let i = 0; i < count * 3; i++) {
+
+    positions[i] =
+    (Math.random() - 0.5) * 25;
+
 }
 
 geometry.setAttribute(
-    'position',
-    new THREE.BufferAttribute(positions,3)
+    "position",
+    new THREE.BufferAttribute(positions, 3)
 );
 
 const material = new THREE.PointsMaterial({
+
     color: 0xa855f7,
-    size: .025,
+
+    size: 0.025,
+
     transparent: true,
-    opacity: .8
+
+    opacity: 0.8
+
 });
 
-const particles = new THREE.Points(geometry,material);
+const particles = new THREE.Points(
+    geometry,
+    material
+);
+
 scene.add(particles);
 
-/* CENTRAL HOLOGRAM */
 
-const sphereGeometry = new THREE.IcosahedronGeometry(1.1,2);
+/* HOLOGRAPHIC SPHERE */
 
-const sphereMaterial = new THREE.MeshBasicMaterial({
+const sphereGeometry =
+new THREE.IcosahedronGeometry(1.1, 2);
+
+const sphereMaterial =
+new THREE.MeshBasicMaterial({
+
     color: 0x8b35ff,
+
     wireframe: true,
+
     transparent: true,
-    opacity: .25
+
+    opacity: 0.25
+
 });
 
 const sphere = new THREE.Mesh(
@@ -546,30 +762,38 @@ const sphere = new THREE.Mesh(
 );
 
 sphere.position.y = -0.3;
+
 scene.add(sphere);
+
 
 /* ANIMATION */
 
-function animate(){
+function animate() {
 
     requestAnimationFrame(animate);
 
-    particles.rotation.y += .0003;
-    particles.rotation.x += .0001;
+    particles.rotation.y += 0.0003;
 
-    sphere.rotation.y += .002;
-    sphere.rotation.x += .001;
+    particles.rotation.x += 0.0001;
 
-    renderer.render(scene,camera);
+    sphere.rotation.y += 0.002;
+
+    sphere.rotation.x += 0.001;
+
+    renderer.render(scene, camera);
+
 }
 
 animate();
 
+
 /* RESPONSIVE */
 
-window.addEventListener('resize',()=>{
+window.addEventListener("resize", () => {
 
-    camera.aspect = window.innerWidth/window.innerHeight;
+    camera.aspect =
+    window.innerWidth / window.innerHeight;
+
     camera.updateProjectionMatrix();
 
     renderer.setSize(
@@ -579,18 +803,206 @@ window.addEventListener('resize',()=>{
 
 });
 
-/* REGISTRATION PREVIEW */
 
-document.getElementById('joinForm').addEventListener('submit',function(e){
+/* =================================
+   REGISTRATION SYSTEM
+================================= */
 
-    e.preventDefault();
+const joinForm =
+document.getElementById("joinForm");
 
-    const message = document.getElementById('message');
+const message =
+document.getElementById("message");
 
-    message.style.color = '#00eaff';
+const submitBtn =
+document.getElementById("submitBtn");
 
-    message.textContent =
-    'INTERFACE READY. REGISTRATION DATABASE NOT CONNECTED YET.';
+
+function showMessage(text, type) {
+
+    message.textContent = text;
+
+    message.className = "message " + type;
+
+}
+
+
+function normalizePhone(phone) {
+
+    return phone.replace(/[\s()-]/g, "");
+
+}
+
+
+function validatePhone(phone) {
+
+    return /^\+[1-9][0-9]{7,14}$/.test(phone);
+
+}
+
+
+/* SUBMIT REGISTRATION */
+
+joinForm.addEventListener("submit", async (event) => {
+
+    event.preventDefault();
+
+    const name =
+    document.getElementById("name")
+    .value.trim();
+
+    const rawPhone =
+    document.getElementById("phone")
+    .value.trim();
+
+    const phone =
+    normalizePhone(rawPhone);
+
+    const registrationConsent =
+    document.getElementById("registrationConsent")
+    .checked;
+
+    const sharingConsent =
+    document.getElementById("sharingConsent")
+    .checked;
+
+
+    /* VALIDATION */
+
+    if (name.length < 2 || name.length > 40) {
+
+        showMessage(
+            "Please enter a valid display name.",
+            "error"
+        );
+
+        return;
+
+    }
+
+
+    if (!validatePhone(phone)) {
+
+        showMessage(
+            "Enter a valid international number, e.g. +263771234567.",
+            "error"
+        );
+
+        return;
+
+    }
+
+
+    if (!registrationConsent) {
+
+        showMessage(
+            "Please agree to registration first.",
+            "error"
+        );
+
+        return;
+
+    }
+
+
+    /* LOADING */
+
+    submitBtn.disabled = true;
+
+    submitBtn.textContent = "CONNECTING TO NETWORK...";
+
+    showMessage(
+        "Establishing secure database connection...",
+        "info"
+    );
+
+
+    try {
+
+        /* DATABASE INSERT */
+
+        const { data, error } =
+        await supabaseClient
+        .from("members")
+        .insert([{
+
+            display_name: name,
+
+            phone: phone,
+
+            contact_sharing: sharingConsent
+
+        }])
+        .select("id")
+        .single();
+
+
+        /* ERROR HANDLING */
+
+        if (error) {
+
+            console.error("Registration error:", error);
+
+            if (error.code === "23505") {
+
+                showMessage(
+                    "This WhatsApp number is already registered.",
+                    "error"
+                );
+
+            } else if (error.code === "42501") {
+
+                showMessage(
+                    "Database permission error. Please contact the administrator.",
+                    "error"
+                );
+
+            } else {
+
+                showMessage(
+                    "Registration failed. Please try again later.",
+                    "error"
+                );
+
+            }
+
+            return;
+
+        }
+
+
+        /* SUCCESS */
+
+        showMessage(
+            "REGISTRATION SUCCESSFUL! Welcome to the ALPHA network.",
+            "success"
+        );
+
+        joinForm.reset();
+
+        console.log(
+            "New member registered:",
+            data.id
+        );
+
+
+    } catch (err) {
+
+        console.error(err);
+
+        showMessage(
+            "Network connection failed. Please try again.",
+            "error"
+        );
+
+    } finally {
+
+        submitBtn.disabled = false;
+
+        submitBtn.textContent =
+        "INITIALIZE REGISTRATION →";
+
+    }
 
 });
 
