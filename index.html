@@ -22,6 +22,23 @@ section{padding:50px 0}.section-title{font:700 clamp(22px,4vw,32px) Orbitron;tex
 #adminView{display:none;min-height:70vh;padding:55px 0}#adminView .admin-wrap{max-width:850px;margin:auto}.admin-box{margin:20px auto}.admin-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin:20px 0}.admin-stat{padding:20px;background:#ffffff09;border:1px solid var(--border);border-radius:10px}.admin-stat strong{display:block;font:700 27px Orbitron;color:var(--cyan);margin-bottom:8px}.admin-stat span,.small-note{font-size:11px;color:var(--muted);line-height:1.7}.admin-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}.admin-actions .btn{flex:1;text-align:center;min-width:145px}
 footer{border-top:1px solid var(--border);padding:28px 0;text-align:center;color:var(--muted);font-size:11px;line-height:2;margin-top:50px}
 @media(max-width:750px){.cards{grid-template-columns:1fr}.hero{min-height:440px}.form-box,.admin-box{padding:22px 17px}.logo{font-size:14px}.progress-card{padding:22px 15px}.admin-grid{grid-template-columns:1fr}.nav-tabs{width:100%}}
+
+.admin-insights{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
+.insight-card{padding:18px;background:#ffffff09;border:1px solid var(--border);border-radius:11px}
+.insight-card strong{display:block;font:700 24px Orbitron;color:var(--red);margin-bottom:8px}
+.insight-card span{font-size:10px;color:var(--muted);line-height:1.5}
+.admin-section{margin-top:22px;padding:20px;background:#ffffff06;border:1px solid var(--border);border-radius:12px}
+.admin-section h3{font:600 14px Orbitron;margin-bottom:15px}
+.chart-bars{height:190px;display:flex;align-items:flex-end;gap:5px;padding:12px 4px 25px;border-bottom:1px solid var(--border);overflow:hidden}
+.chart-bar-wrap{flex:1;min-width:5px;height:100%;display:flex;align-items:flex-end;position:relative}
+.chart-bar{width:100%;min-height:2px;border-radius:4px 4px 0 0;background:linear-gradient(180deg,var(--cyan),var(--purple),var(--red));position:relative}
+.chart-bar-wrap small{position:absolute;bottom:-22px;left:50%;transform:translateX(-50%);font-size:8px;color:var(--muted);white-space:nowrap}
+.admin-table-wrap{overflow-x:auto}
+.admin-table{width:100%;border-collapse:collapse;font-size:11px}
+.admin-table th,.admin-table td{padding:11px 9px;text-align:left;border-bottom:1px solid var(--border)}
+.admin-table th{color:var(--muted);font-weight:600}
+.trend-up{color:#a8ffbd}
+@media(max-width:750px){.admin-insights{grid-template-columns:repeat(2,1fr)}.insight-card strong{font-size:20px}.admin-section{padding:15px}}
 </style></head><body>
 <canvas id="particles"></canvas>
 <header><div class="container nav"><div class="logo">ALPHA <span>STATUS BOOST</span></div><div class="status" id="publicStatus"><span class="status-dot"></span>Registration Open</div>
@@ -44,7 +61,28 @@ footer{border-top:1px solid var(--border);padding:28px 0;text-align:center;color
 
 <section id="adminView"><div class="container admin-wrap"><h2 class="section-title">ALPHA ADMIN PANEL</h2><p class="section-subtitle">Private community management dashboard.</p>
 <div class="admin-box" id="loginBox" style="display:none"><h3 style="font:700 18px Orbitron;margin-bottom:10px">ONE-TIME BROWSER VERIFICATION</h3><p class="small-note" style="margin-bottom:20px">Verify this browser once. Your secure admin session will be remembered here, including after refresh. Other browsers will only see the public page.</p><form id="adminLoginForm"><div class="form-group"><label for="adminEmail">Admin email</label><input type="email" id="adminEmail" autocomplete="username" required></div><div class="form-group"><label for="adminPassword">Password</label><input type="password" id="adminPassword" autocomplete="current-password" required></div><button class="submit-btn" id="loginBtn">TRUST THIS BROWSER</button></form><div class="admin-message" id="loginMessage" role="status"></div></div>
-<div class="admin-box" id="adminDashboard" style="display:none"><div class="admin-grid"><div class="admin-stat"><strong id="adminTotal">—</strong><span>TOTAL REGISTERED MEMBERS</span></div><div class="admin-stat"><strong id="adminApproved">—</strong><span>MEMBERS WHO CONSENTED TO CONTACT SHARING</span></div></div><div class="admin-actions"><button class="btn btn-secondary" id="refreshAdmin">↻ REFRESH STATS</button><button class="btn btn-primary" id="downloadVcf">↓ DOWNLOAD APPROVED CONTACTS</button></div><p class="small-note" style="margin-top:14px">The contact file includes only members who explicitly agreed to contact sharing. Keep it private and use it only for the stated community purpose.</p><div class="admin-message" id="adminMessage" role="status"></div></div>
+<div class="admin-box" id="adminDashboard" style="display:none">
+<div class="admin-grid">
+<div class="admin-stat"><strong id="adminTotal">—</strong><span>TOTAL REGISTERED MEMBERS</span></div>
+<div class="admin-stat"><strong id="adminApproved">—</strong><span>CONTACT-SHARING OPT-INS</span></div>
+</div>
+<h3 style="font:600 15px Orbitron;margin:25px 0 12px">TRAFFIC INSIGHTS</h3>
+<div class="admin-insights">
+<div class="insight-card"><strong id="visitsAll">—</strong><span>TOTAL VISITS</span></div>
+<div class="insight-card"><strong id="visitorsUnique">—</strong><span>UNIQUE BROWSERS</span></div>
+<div class="insight-card"><strong id="visitorsToday">—</strong><span>VISITORS TODAY</span></div>
+<div class="insight-card"><strong id="visitors7">—</strong><span>VISITORS · LAST 7 DAYS</span></div>
+<div class="insight-card"><strong id="visitors30">—</strong><span>VISITORS · LAST 30 DAYS</span></div>
+<div class="insight-card"><strong id="conversionRate">—</strong><span>REGISTRATION CONVERSION (30 DAYS)</span></div>
+<div class="insight-card"><strong id="registrationsToday">—</strong><span>REGISTRATIONS TODAY</span></div>
+<div class="insight-card"><strong id="registrations7">—</strong><span>REGISTRATIONS · LAST 7 DAYS</span></div>
+<div class="insight-card"><strong id="registrations30">—</strong><span>REGISTRATIONS · LAST 30 DAYS</span></div>
+</div>
+<div class="admin-section"><h3>VISITORS & REGISTRATIONS · LAST 30 DAYS</h3><div id="trafficChart" class="chart-bars"><span class="small-note">Loading chart…</span></div><p class="small-note" style="margin-top:14px">Bars show daily visitors. Registration totals are shown in the activity table below.</p></div>
+<div class="admin-section"><h3>RECENT REGISTRATIONS</h3><div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>MEMBER</th><th>DATE</th></tr></thead><tbody id="recentRegistrations"><tr><td colspan="2">Loading…</td></tr></tbody></table></div></div>
+<div class="admin-actions"><button class="btn btn-secondary" id="refreshAdmin">↻ REFRESH INSIGHTS</button><button class="btn btn-primary" id="downloadVcf">↓ DOWNLOAD APPROVED CONTACTS</button></div>
+<p class="small-note" style="margin-top:14px">Visitor analytics use random browser identifiers and session counts. They do not collect visitor names, phone numbers, email addresses, or IP addresses. Contact exports include only members who explicitly agreed to contact sharing.</p>
+<div class="admin-message" id="adminMessage" role="status"></div></div>
 </div></section>
 <footer><div class="container">Powered by <strong>ALPHA</strong><br>ALPHA STATUS BOOST © 2026. All rights reserved.</div></footer>
 
@@ -91,6 +129,23 @@ $("adminTab").addEventListener("click",showAdmin);
 $("logoutTab").addEventListener("click",async()=>{await db.auth.signOut();navTabs.style.display="none";history.replaceState({},"",location.pathname);publicView.style.display="";adminView.style.display="none";});
 db.auth.onAuthStateChange((_event,session)=>{setTimeout(async()=>{if(session?.user&&await verifyAdmin()){navTabs.style.display="flex";if(isAdminRoute())showAdmin();}else{navTabs.style.display="none";if(isAdminRoute())showLogin();}},0);});
 initAccess();
+
+// Privacy-friendly traffic tracking: random browser/session IDs only.
+// No IP address, name, phone number, email address, or fingerprint is collected.
+function makeId(){return crypto.randomUUID?crypto.randomUUID():("xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g,c=>{const r=Math.random()*16|0;return(c==="x"?r:(r&3|8)).toString(16);}));}
+async function trackVisit(){
+ try{
+  let visitorId=localStorage.getItem("alpha_visitor_id");
+  if(!visitorId){visitorId=makeId();localStorage.setItem("alpha_visitor_id",visitorId);}
+  if(sessionStorage.getItem("alpha_visit_recorded")==="1")return;
+  let sessionId=sessionStorage.getItem("alpha_session_id");
+  if(!sessionId){sessionId=makeId();sessionStorage.setItem("alpha_session_id",sessionId);}
+  const {error}=await db.from("site_visits").insert([{visitor_id:visitorId,session_id:sessionId,page_path:location.pathname.slice(0,180)}]);
+  if(error)console.warn("Visitor analytics unavailable:",error.message);
+  else sessionStorage.setItem("alpha_visit_recorded","1");
+ }catch(err){console.warn("Visitor tracking unavailable:",err);}
+}
+trackVisit();
 
 // Public aggregate counter only. No member rows are exposed.
 async function updateMemberCount(){
@@ -152,16 +207,44 @@ $("adminLoginForm").addEventListener("submit",async e=>{
 
 // This RPC checks auth.uid() against public.admin_users and returns opted-in contacts only.
 let approvedContacts=[];
+function renderTrafficChart(days){
+ const el=$("trafficChart");if(!Array.isArray(days)||!days.length){el.innerHTML='<span class="small-note">No traffic data yet.</span>';return;}
+ const max=Math.max(1,...days.map(d=>Number(d.visitors)||0));
+ el.innerHTML=days.map((d,i)=>{
+  const value=Number(d.visitors)||0,height=Math.max(2,value/max*100);
+  const date=new Date(d.day+"T12:00:00");
+  const label=(i===0||i===days.length-1||i%5===0)?date.toLocaleDateString(undefined,{month:"short",day:"numeric"}):"";
+  return `<div class="chart-bar-wrap" title="${date.toLocaleDateString()}: ${value} visitors"><div class="chart-bar" style="height:${height}%"></div><small>${label}</small></div>`;
+ }).join("");
+}
+function safeText(value){return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 async function loadAdminData(){
- $("adminTotal").textContent="…";$("adminApproved").textContent="…";$("adminMessage").style.display="none";
+ const ids=["adminTotal","adminApproved","visitsAll","visitorsUnique","visitorsToday","visitors7","visitors30","conversionRate","registrationsToday","registrations7","registrations30"];
+ ids.forEach(id=>$(id).textContent="…");$("adminMessage").style.display="none";
  try{
-  if(!await verifyAdmin())throw Error("Admin session expired. Please sign in again.");
-  const [count,contacts]=await Promise.all([db.rpc("get_member_count"),db.rpc("get_admin_contacts")]);
-  if(count.error)throw count.error;if(contacts.error)throw contacts.error;
-  const n=Number(count.data);approvedContacts=Array.isArray(contacts.data)?contacts.data:[];
-  $("adminTotal").textContent=Number.isFinite(n)?n:"—";$("adminApproved").textContent=approvedContacts.length;
+  if(!await verifyAdmin())throw Error("Admin session expired. Please verify this browser again.");
+  const [insights,contacts]=await Promise.all([db.rpc("get_admin_insights"),db.rpc("get_admin_contacts")]);
+  if(insights.error)throw insights.error;if(contacts.error)throw contacts.error;
+  const d=insights.data||{};approvedContacts=Array.isArray(contacts.data)?contacts.data:[];
+  $("adminTotal").textContent=Number(d.total_members??0).toLocaleString();
+  $("adminApproved").textContent=approvedContacts.length.toLocaleString();
+  $("visitsAll").textContent=Number(d.total_visits??0).toLocaleString();
+  $("visitorsUnique").textContent=Number(d.unique_visitors??0).toLocaleString();
+  $("visitorsToday").textContent=Number(d.visitors_today??0).toLocaleString();
+  $("visitors7").textContent=Number(d.visitors_7d??0).toLocaleString();
+  $("visitors30").textContent=Number(d.visitors_30d??0).toLocaleString();
+  $("conversionRate").textContent=(Number(d.conversion_30d??0)).toFixed(1)+"%";
+  $("registrationsToday").textContent=Number(d.registrations_today??0).toLocaleString();
+  $("registrations7").textContent=Number(d.registrations_7d??0).toLocaleString();
+  $("registrations30").textContent=Number(d.registrations_30d??0).toLocaleString();
+  renderTrafficChart(d.daily_visitors||[]);
+  const rows=Array.isArray(d.recent_registrations)?d.recent_registrations:[];
+  $("recentRegistrations").innerHTML=rows.length?rows.map(r=>`<tr><td>${safeText(r.display_name)}</td><td>${r.created_at?new Date(r.created_at).toLocaleString():"—"}</td></tr>`).join(""):'<tr><td colspan="2">No registrations yet.</td></tr>';
  }catch(err){
-  console.error(err);$("adminTotal").textContent="—";$("adminApproved").textContent="—";adminMessage("adminMessage",err.message||"Could not load admin data.","error");
+  console.error(err);ids.forEach(id=>$(id).textContent="—");
+  $("trafficChart").innerHTML='<span class="small-note">Analytics unavailable. Check the Supabase SQL setup.</span>';
+  $("recentRegistrations").innerHTML='<tr><td colspan="2">Could not load recent registrations.</td></tr>';
+  adminMessage("adminMessage",err.message||"Could not load admin data.","error");
   if(/session|authorized|not authorized/i.test(err.message||"")){await db.auth.signOut();navTabs.style.display="none";showLogin();}
  }
 }
