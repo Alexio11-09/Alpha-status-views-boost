@@ -400,20 +400,30 @@ function getVisitorUuid(){
  return id;
 }
 async function beginVcfUpload(button){
- activeVcfMode="upload";pendingCreateSession=null;
+ activeVcfMode="upload";pendingCreateSession=null;activeLinkedMember=null;
  const {data:{user}}=await db.auth.getUser();
  if(!user){accountMessage("Please sign in before contributing to a session.","error");return;}
  activeVcfSession={id:button.dataset.session,shareCode:button.dataset.share,country:button.dataset.country||"Zimbabwe"};
- try{
-  activeLinkedMember=await getLinkedMember();
-  if(!activeLinkedMember)throw new Error("Your member profile could not be found. Please sign out and sign back in, then try again.");
- }catch(err){activeVcfSession=null;accountMessage(err.message||"Could not load your member profile.","error");return;}
  $("vcfModalTitle").textContent="CONTRIBUTE TO SESSION";
  $("vcfModalIntro").textContent="Review the contact-sharing consent below to add your existing member contact to this session.";
  $("vcfNewProfileFields").style.display="none";
  $("vcfConsentText").textContent="I agree to add my existing member contact to this session. I understand that, after the target is reached, the VCF containing consented contacts can be downloaded by verified contributors to this session.";
  $("vcfParticipationSubmit").textContent="CONFIRM & UPLOAD CONTACT";
+ $("vcfParticipationSubmit").disabled=true;
+ $("vcfParticipationSubmit").style.display="";
+ $("vcfGroupLink").style.display="none";
+ $("vcfParticipationForm").reset();
  $("vcfModalBackdrop").classList.add("open");
+ showVcfModalMessage("Loading your existing member profile...","success");
+ try{
+  activeLinkedMember=await getLinkedMember();
+  if(!activeLinkedMember)throw new Error("No member profile is linked to this account. Your upload has not been submitted.");
+  $("vcfModalMessage").className="vcf-modal-message";
+  $("vcfParticipationSubmit").disabled=false;
+ }catch(err){
+  activeLinkedMember=null;
+  showVcfModalMessage(err.message||"Could not load your existing member profile. Please try again later.","error");
+ }
 }
 async function downloadVcf(button){
  const count=Number(button.dataset.count)||0,target=Number(button.dataset.target)||1;
