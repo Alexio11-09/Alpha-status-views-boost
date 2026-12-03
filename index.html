@@ -236,7 +236,7 @@ body.member-app-mode .site-header{display:none} body.member-app-mode #accountAcc
 </form></div>
 <div class="my-sessions-block"><div class="my-sessions-heading"><h3>My sessions</h3><span id="mySessionCount">Loading...</span></div><div id="mySessionList" class="session-list"><div class="session-card">Loading your sessions...</div></div></div>
 </div><div id="memberUpgrade" class="member-view"><div class="member-view-heading"><span class="micro-label">ALPHA PLUS</span><h2>Upgrade</h2><p>Explore additional membership options.</p></div><div class="member-feature-panel"><div class="feature-symbol">✦</div><h3>More features. More control.</h3><p>Upgrade options are being prepared. Your standard account remains free to use.</p><span class="coming-soon-pill">COMING SOON</span></div></div><div id="memberProfile" class="member-view"><div class="member-view-heading"><span class="micro-label">YOUR ACCOUNT</span><h2>Profile</h2><p>Manage your account details.</p></div><div class="member-feature-panel profile-panel"><div class="profile-avatar">A</div><h3>My Profile</h3><p id="memberProfileEmail"></p><p class="account-note" id="memberLinkedContactStatus">Your contact is not shared just because you created an account. Link it only when you choose to contribute to a VCF session.</p><button class="btn btn-secondary" id="memberLogoutBtn" type="button">LOG OUT</button></div></div></div>
-<div class="vcf-modal-backdrop" id="vcfModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="vcfModalTitle"><div class="vcf-modal"><div class="vcf-modal-head"><h3 id="vcfModalTitle">SESSION PARTICIPATION</h3><button class="vcf-modal-close" id="vcfModalClose" type="button" aria-label="Close">×</button></div><p id="vcfModalIntro" class="account-note"></p><form id="vcfParticipationForm"><div id="vcfNewProfileFields"><div class="form-group"><label for="vcfDisplayName">WHATSAPP DISPLAY NAME</label><input id="vcfDisplayName" type="text" minlength="2" maxlength="40" autocomplete="name" placeholder="Your display name"></div><div class="form-group"><label for="vcfPhone">PHONE NUMBER (INTERNATIONAL FORMAT)</label><input id="vcfPhone" type="tel" autocomplete="tel" placeholder="+263771234567" inputmode="tel"></div><div class="form-group"><label for="vcfPin">PRIVATE 6-DIGIT PIN</label><input id="vcfPin" type="password" inputmode="numeric" pattern="[0-9]{6}" minlength="6" maxlength="6" autocomplete="new-password" placeholder="Choose a 6-digit PIN"></div></div><label class="vcf-consent"><input id="vcfParticipationConsent" type="checkbox" required><span id="vcfConsentText">I agree to contribute my contact details to this session. I understand that, once the target is reached, the VCF can be downloaded by verified contributors to this session.</span></label><div id="vcfModalMessage" class="vcf-modal-message" role="status"></div><div id="vcfGroupLink" class="vcf-group-link"></div><button class="submit-btn" id="vcfParticipationSubmit" type="submit">CONFIRM & UPLOAD CONTACT</button></form></div></div>
+<div class="vcf-modal-backdrop" id="vcfModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="vcfModalTitle"><div class="vcf-modal"><div class="vcf-modal-head"><h3 id="vcfModalTitle">SESSION PARTICIPATION</h3><button class="vcf-modal-close" id="vcfModalClose" type="button" aria-label="Close">×</button></div><p id="vcfModalIntro" class="account-note"></p><form id="vcfParticipationForm"><div id="vcfNewProfileFields" style="display:none"><div class="form-group"><label for="vcfDisplayName">WHATSAPP DISPLAY NAME</label><input id="vcfDisplayName" type="text" minlength="2" maxlength="40" autocomplete="name" placeholder="Your display name"></div><div class="form-group"><label for="vcfPhone">PHONE NUMBER (INTERNATIONAL FORMAT)</label><input id="vcfPhone" type="tel" autocomplete="tel" placeholder="+263771234567" inputmode="tel"></div><div class="form-group"><label for="vcfPin">PRIVATE 6-DIGIT PIN</label><input id="vcfPin" type="password" inputmode="numeric" pattern="[0-9]{6}" minlength="6" maxlength="6" autocomplete="new-password" placeholder="Choose a 6-digit PIN"></div></div><label class="vcf-consent"><input id="vcfParticipationConsent" type="checkbox" required><span id="vcfConsentText">I agree to contribute my contact details to this session. I understand that, once the target is reached, the VCF can be downloaded by verified contributors to this session.</span></label><div id="vcfModalMessage" class="vcf-modal-message" role="status"></div><div id="vcfGroupLink" class="vcf-group-link"></div><button class="submit-btn" id="vcfParticipationSubmit" type="submit">CONFIRM & UPLOAD CONTACT</button></form></div></div>
 </div></section>
 <section id="register"><div class="container register-section"><h2 class="section-title">JOIN THE COMMUNITY</h2><p class="section-subtitle">Complete the form below to register.</p><div class="form-box">
 <form id="registrationForm">
@@ -404,12 +404,15 @@ async function beginVcfUpload(button){
  const {data:{user}}=await db.auth.getUser();
  if(!user){accountMessage("Please sign in before contributing to a session.","error");return;}
  activeVcfSession={id:button.dataset.session,shareCode:button.dataset.share,country:button.dataset.country||"Zimbabwe"};
- try{activeLinkedMember=await getLinkedMember();}catch(err){accountMessage(err.message||"Could not load your linked contact.","error");return;}
+ try{
+  activeLinkedMember=await getLinkedMember();
+  if(!activeLinkedMember)throw new Error("Your member profile could not be found. Please sign out and sign back in, then try again.");
+ }catch(err){activeVcfSession=null;accountMessage(err.message||"Could not load your member profile.","error");return;}
  $("vcfModalTitle").textContent="CONTRIBUTE TO SESSION";
- $("vcfModalIntro").textContent=activeLinkedMember?`You are joining as ${activeLinkedMember.display_name}. Review the consent below before adding your contact.`:"Link your contact only when you choose to participate. Your account signup alone did not share your phone number.";
- $("vcfNewProfileFields").style.display=activeLinkedMember?"none":"block";
- $("vcfConsentText").textContent="I agree to add my name and phone number to this session. I understand that, after the target is reached, the VCF containing consented contacts can be downloaded by verified contributors to this session.";
- $("vcfParticipationSubmit").textContent=activeLinkedMember?"CONFIRM & UPLOAD CONTACT":"LINK CONTACT & UPLOAD";
+ $("vcfModalIntro").textContent="Review the contact-sharing consent below to add your existing member contact to this session.";
+ $("vcfNewProfileFields").style.display="none";
+ $("vcfConsentText").textContent="I agree to add my existing member contact to this session. I understand that, after the target is reached, the VCF containing consented contacts can be downloaded by verified contributors to this session.";
+ $("vcfParticipationSubmit").textContent="CONFIRM & UPLOAD CONTACT";
  $("vcfModalBackdrop").classList.add("open");
 }
 async function downloadVcf(button){
@@ -439,15 +442,7 @@ $("vcfParticipationForm").addEventListener("submit",async e=>{
  if(!$('vcfParticipationConsent').checked){showVcfModalMessage("Please confirm the contact-sharing consent before continuing.","error");return;}
  const submit=$("vcfParticipationSubmit");submit.disabled=true;submit.textContent="PROCESSING...";
  try{
-  if(!activeLinkedMember){
-   const displayName=$("vcfDisplayName").value.trim(),phone=$("vcfPhone").value.trim(),pin=$("vcfPin").value.trim();
-   if(displayName.length<2||displayName.length>40)throw new Error("Enter a display name between 2 and 40 characters.");
-   if(!/^\+[1-9][0-9]{7,14}$/.test(phone))throw new Error("Enter your phone number in international format, for example +263771234567.");
-   if(!/^\d{6}$/.test(pin))throw new Error("Your PIN must contain exactly six digits.");
-   const {data,error}=await db.rpc("complete_member_profile",{p_display_name:displayName,p_phone:phone,p_pin:pin,p_referral_code:"",p_visitor_id:getVisitorUuid(),p_consent:true,p_website:""});
-   if(error)throw error;if(!data?.success)throw new Error(data?.message||"Your contact profile could not be created.");
-   activeLinkedMember=await getLinkedMember();if(!activeLinkedMember)throw new Error("Your profile was created but could not be loaded. Please reopen the form.");
-  }
+  if(!activeLinkedMember)throw new Error("Your member profile is unavailable. Please reopen the session and try again.");
   const {data,error}=await db.rpc("vcf_join_session_auth_v2",{p_share_code:activeVcfSession.shareCode,p_country:activeVcfSession.country,p_consent:true,p_member_id:activeLinkedMember.member_id});
   if(error)throw error;
   showVcfModalMessage("Your contact has been added to the session. You can use the group invitation below.","success");
@@ -455,7 +450,7 @@ $("vcfParticipationForm").addEventListener("submit",async e=>{
   $("vcfParticipationSubmit").style.display="none";
   await loadSessionLists();
  }catch(err){showVcfModalMessage(err.message||"Could not complete your request. Please try again.","error");}
- finally{submit.disabled=false;if(submit.style.display!=="none")submit.textContent=activeLinkedMember?"CONFIRM & UPLOAD CONTACT":"LINK CONTACT & UPLOAD";}
+ finally{submit.disabled=false;if(submit.style.display!=="none")submit.textContent="CONFIRM & UPLOAD CONTACT";}
 });
 
 async function verifyAdmin(){
