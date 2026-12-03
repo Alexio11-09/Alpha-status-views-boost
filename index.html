@@ -349,7 +349,7 @@ function showCreateSessionMessage(message,type){const el=$("createSessionMessage
 let pendingCreateSession=null;
 let activeVcfMode="upload";
 function readCreateSessionForm(){
- const name=$("createSessionName").value.trim(),target=Number($("createSessionTarget").value),durationRaw=$("createSessionDuration").value.trim(),duration=durationRaw?Number(durationRaw):null,group=$("createSessionWhatsapp").value.trim()||null,prefix=$("createSessionPrefix").value.trim()||null,visibility=document.querySelector('input[name="createSessionVisibility"]:checked')?.value||"public",country=$("createSessionCountry").value||null;
+ const name=$("createSessionName").value.trim(),target=Number($("createSessionTarget").value),durationRaw=$("createSessionDuration").value.trim(),duration=durationRaw?Number(durationRaw):null,group=$("createSessionWhatsapp").value.trim(),prefix=$("createSessionPrefix").value.trim(),visibility=document.querySelector('input[name="createSessionVisibility"]:checked')?.value||"public",country=$("createSessionCountry").value||"Any country";
  if(!name||name.length<3)throw Error("Enter a session name with at least 3 characters.");
  if(!Number.isInteger(target)||target<1||target>500)throw Error("Free sessions must have a target between 1 and 500.");
  if(duration!==null&&(!Number.isInteger(duration)||duration<1||duration>365))throw Error("Duration must be between 1 and 365 days, or left blank.");
@@ -366,24 +366,13 @@ async function submitCreateSession(payload){
  await loadSessionLists();await loadMySessions();
 }
 $("createVcfSessionForm").addEventListener("submit",async e=>{
- e.preventDefault();const btn=$("createSessionSubmit");btn.disabled=true;btn.textContent="CHECKING ACCOUNT...";$("createSessionMessage").className="create-session-message";
+ e.preventDefault();const btn=$("createSessionSubmit");btn.disabled=true;btn.textContent="CREATING SESSION...";$("createSessionMessage").className="create-session-message";
  try{
   const payload=readCreateSessionForm();
   const {data:{user}}=await db.auth.getUser();
   if(!user)throw Error("Please sign in before creating a session.");
-  const profile=await getLinkedMember();
-  if(profile){btn.textContent="CREATING SESSION...";await submitCreateSession(payload);return;}
-  pendingCreateSession=payload;activeVcfMode="create";activeLinkedMember=null;activeVcfSession=null;
-  $("vcfModalTitle").textContent="LINK YOUR CONTACT";
-  $("vcfModalIntro").textContent="Your account is signed in, but it has no linked member profile yet. Add your contact details to continue creating your session.";
-  $("vcfNewProfileFields").style.display="block";
-  $("vcfConsentText").textContent="I confirm that these are my contact details and consent to linking them to my account. My contact may be included in VCF sessions only when I separately choose to contribute to them.";
-  $("vcfParticipationSubmit").textContent="LINK CONTACT & CREATE SESSION";
-  $("vcfGroupLink").style.display="none";
-  $("vcfParticipationForm").reset();
-  $("vcfModalMessage").className="vcf-modal-message";
-  $("vcfModalBackdrop").classList.add("open");
- }catch(err){showCreateSessionMessage(err.message||"Could not start session creation.","error");}
+  await submitCreateSession(payload);
+ }catch(err){showCreateSessionMessage(err.message||"Could not create your session. Please try again.","error");}
  finally{btn.disabled=false;btn.textContent="CREATE SESSION";}
 });
 
@@ -459,13 +448,6 @@ $("vcfParticipationForm").addEventListener("submit",async e=>{
    if(error)throw error;if(!data?.success)throw new Error(data?.message||"Your contact profile could not be created.");
    activeLinkedMember=await getLinkedMember();if(!activeLinkedMember)throw new Error("Your profile was created but could not be loaded. Please reopen the form.");
   }
-  if(activeVcfMode==="create"){
-   if(!pendingCreateSession)throw new Error("Your session details expired. Please submit the create-session form again.");
-   await submitCreateSession(pendingCreateSession);
-   showVcfModalMessage("Your contact is linked and your session was created successfully.","success");
-   setTimeout(closeVcfModal,900);
-   return;
-  }
   const {data,error}=await db.rpc("vcf_join_session_auth_v2",{p_share_code:activeVcfSession.shareCode,p_country:activeVcfSession.country,p_consent:true,p_member_id:activeLinkedMember.member_id});
   if(error)throw error;
   showVcfModalMessage("Your contact has been added to the session. You can use the group invitation below.","success");
@@ -473,7 +455,7 @@ $("vcfParticipationForm").addEventListener("submit",async e=>{
   $("vcfParticipationSubmit").style.display="none";
   await loadSessionLists();
  }catch(err){showVcfModalMessage(err.message||"Could not complete your request. Please try again.","error");}
- finally{submit.disabled=false;if(submit.style.display!=="none")submit.textContent=activeVcfMode==="create"?"LINK CONTACT & CREATE SESSION":(activeLinkedMember?"CONFIRM & UPLOAD CONTACT":"LINK CONTACT & UPLOAD");}
+ finally{submit.disabled=false;if(submit.style.display!=="none")submit.textContent=activeLinkedMember?"CONFIRM & UPLOAD CONTACT":"LINK CONTACT & UPLOAD";}
 });
 
 async function verifyAdmin(){
