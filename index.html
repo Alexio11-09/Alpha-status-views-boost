@@ -346,12 +346,45 @@ async function loadMySessions(){
  }catch(err){console.warn("My sessions lookup:",err);countEl.textContent="Unavailable";box.innerHTML=`<div class="session-card"><p>Could not load your sessions.</p><p class="account-note">${safeText(err.message||"Please try again.")}</p></div>`;}
 }
 function showCreateSessionMessage(message,type){const el=$("createSessionMessage");el.textContent=message;el.className="create-session-message show "+(type||"error");}
-$("createVcfSessionForm").addEventListener("submit",async e=>{e.preventDefault();const btn=$("createSessionSubmit");btn.disabled=true;btn.textContent="CREATING SESSION...";$("createSessionMessage").className="create-session-message";
- try{const name=$("createSessionName").value.trim(),target=Number($("createSessionTarget").value),durationRaw=$("createSessionDuration").value.trim(),duration=durationRaw?Number(durationRaw):null,group=$("createSessionWhatsapp").value.trim()||null,prefix=$("createSessionPrefix").value.trim()||null,visibility=document.querySelector('input[name="createSessionVisibility"]:checked')?.value||"public",country=$("createSessionCountry").value||null;
- if(!name||name.length<3)throw Error("Enter a session name with at least 3 characters.");if(!Number.isInteger(target)||target<1||target>500)throw Error("Free sessions must have a target between 1 and 500.");if(duration!==null&&(!Number.isInteger(duration)||duration<1||duration>365))throw Error("Duration must be between 1 and 365 days, or left blank.");if(group&&!/^https:\/\/(chat\.whatsapp\.com|wa\.me)\//i.test(group))throw Error("Enter a valid WhatsApp group link.");if(visibility!=="public")throw Error("Private sessions require a premium plan.");
- const {data,error}=await db.rpc("vcf_create_session_auth",{p_session_name:name,p_target_count:target,p_duration_days:duration,p_whatsapp_link:group,p_emoji_prefix:prefix,p_visibility:visibility,p_target_country:country});if(error)throw error;if(data?.success===false)throw Error(data.message||"The session could not be created.");
- showCreateSessionMessage("Your session was created successfully.","success");$("createVcfSessionForm").reset();$("createSessionTarget").value="200";await loadSessionLists();await loadMySessions();
- }catch(err){console.error("Create VCF session failed:",err);showCreateSessionMessage(err.message||"Could not create the session. Please try again.","error");}finally{btn.disabled=false;btn.textContent="CREATE SESSION";}
+let pendingCreateSession=null;
+let activeVcfMode="upload";
+function readCreateSessionForm(){
+ const name=$("createSessionName").value.trim(),target=Number($("createSessionTarget").value),durationRaw=$("createSessionDuration").value.trim(),duration=durationRaw?Number(durationRaw):null,group=$("createSessionWhatsapp").value.trim()||null,prefix=$("createSessionPrefix").value.trim()||null,visibility=document.querySelector('input[name="createSessionVisibility"]:checked')?.value||"public",country=$("createSessionCountry").value||null;
+ if(!name||name.length<3)throw Error("Enter a session name with at least 3 characters.");
+ if(!Number.isInteger(target)||target<1||target>500)throw Error("Free sessions must have a target between 1 and 500.");
+ if(duration!==null&&(!Number.isInteger(duration)||duration<1||duration>365))throw Error("Duration must be between 1 and 365 days, or left blank.");
+ if(group&&!/^https:\/\/(chat\.whatsapp\.com|wa\.me)\//i.test(group))throw Error("Enter a valid WhatsApp group link.");
+ if(visibility!=="public")throw Error("Private sessions require a premium plan.");
+ return {p_session_name:name,p_target_count:target,p_duration_days:duration,p_whatsapp_link:group,p_emoji_prefix:prefix,p_visibility:visibility,p_target_country:country};
+}
+async function submitCreateSession(payload){
+ const {data,error}=await db.rpc("vcf_create_session_auth",payload);
+ if(error)throw error;
+ if(data?.success===false)throw Error(data.message||"The session could not be created.");
+ showCreateSessionMessage("Your session was created successfully.","success");
+ $("createVcfSessionForm").reset();$("createSessionTarget").value="200";
+ await loadSessionLists();await loadMySessions();
+}
+$("createVcfSessionForm").addEventListener("submit",async e=>{
+ e.preventDefault();const btn=$("createSessionSubmit");btn.disabled=true;btn.textContent="CHECKING ACCOUNT...";$("createSessionMessage").className="create-session-message";
+ try{
+  const payload=readCreateSessionForm();
+  const {data:{user}}=await db.auth.getUser();
+  if(!user)throw Error("Please sign in before creating a session.");
+  const profile=await getLinkedMember();
+  if(profile){btn.textContent="CREATING SESSION...";await submitCreateSession(payload);return;}
+  pendingCreateSession=payload;activeVcfMode="create";activeLinkedMember=null;activeVcfSession=null;
+  $("vcfModalTitle").textContent="LINK YOUR CONTACT";
+  $("vcfModalIntro").textContent="Your account is signed in, but it has no linked member profile yet. Add your contact details to continue creating your session.";
+  $("vcfNewProfileFields").style.display="block";
+  $("vcfConsentText").textContent="I confirm that these are my contact details and consent to linking them to my account. My contact may be included in VCF sessions only when I separately choose to contribute to them.";
+  $("vcfParticipationSubmit").textContent="LINK CONTACT & CREATE SESSION";
+  $("vcfGroupLink").style.display="none";
+  $("vcfParticipationForm").reset();
+  $("vcfModalMessage").className="vcf-modal-message";
+  $("vcfModalBackdrop").classList.add("open");
+ }catch(err){showCreateSessionMessage(err.message||"Could not start session creation.","error");}
+ finally{btn.disabled=false;btn.textContent="CREATE SESSION";}
 });
 
 function openMemberView(viewId){document.querySelectorAll(".member-view").forEach(v=>v.classList.toggle("active",v.id===viewId));document.querySelectorAll(".member-nav [data-member-view]").forEach(b=>b.classList.toggle("active",b.dataset.memberView===viewId));window.scrollTo({top:0,behavior:"smooth"});}document.querySelectorAll(".member-nav [data-member-view]").forEach(b=>b.addEventListener("click",()=>openMemberView(b.dataset.memberView)));document.querySelectorAll("[data-go-view]").forEach(b=>b.addEventListener("click",()=>openMemberView(b.dataset.goView)));
@@ -364,7 +397,7 @@ loadSessionLists();
 let activeVcfSession=null;
 let activeLinkedMember=null;
 function showVcfModalMessage(message,type){const el=$("vcfModalMessage");el.textContent=message;el.className="vcf-modal-message show "+(type||"error");}
-function closeVcfModal(){ $("vcfModalBackdrop").classList.remove("open");$("vcfParticipationForm").reset();$("vcfModalMessage").className="vcf-modal-message";$("vcfGroupLink").style.display="none";$("vcfParticipationSubmit").style.display="";$("vcfParticipationSubmit").disabled=false;activeVcfSession=null;activeLinkedMember=null; }
+function closeVcfModal(){ $("vcfModalBackdrop").classList.remove("open");$("vcfParticipationForm").reset();$("vcfModalMessage").className="vcf-modal-message";$("vcfGroupLink").style.display="none";$("vcfParticipationSubmit").style.display="";$("vcfParticipationSubmit").disabled=false;activeVcfSession=null;activeLinkedMember=null;if(activeVcfMode==="create")pendingCreateSession=null;activeVcfMode="upload"; }
 $("vcfModalClose").addEventListener("click",closeVcfModal);
 $("vcfModalBackdrop").addEventListener("click",e=>{if(e.target===$("vcfModalBackdrop"))closeVcfModal();});
 async function getLinkedMember(){
@@ -378,6 +411,7 @@ function getVisitorUuid(){
  return id;
 }
 async function beginVcfUpload(button){
+ activeVcfMode="upload";pendingCreateSession=null;
  const {data:{user}}=await db.auth.getUser();
  if(!user){accountMessage("Please sign in before contributing to a session.","error");return;}
  activeVcfSession={id:button.dataset.session,shareCode:button.dataset.share,country:button.dataset.country||"Zimbabwe"};
@@ -411,17 +445,26 @@ document.addEventListener("click",e=>{
  if(button.dataset.vcfAction==="download")downloadVcf(button);
 });
 $("vcfParticipationForm").addEventListener("submit",async e=>{
- e.preventDefault();if(!activeVcfSession)return;
+ e.preventDefault();
+ if(activeVcfMode==="upload"&&!activeVcfSession)return;
  if(!$('vcfParticipationConsent').checked){showVcfModalMessage("Please confirm the contact-sharing consent before continuing.","error");return;}
  const submit=$("vcfParticipationSubmit");submit.disabled=true;submit.textContent="PROCESSING...";
  try{
   if(!activeLinkedMember){
    const displayName=$("vcfDisplayName").value.trim(),phone=$("vcfPhone").value.trim(),pin=$("vcfPin").value.trim();
+   if(displayName.length<2||displayName.length>40)throw new Error("Enter a display name between 2 and 40 characters.");
    if(!/^\+[1-9][0-9]{7,14}$/.test(phone))throw new Error("Enter your phone number in international format, for example +263771234567.");
    if(!/^\d{6}$/.test(pin))throw new Error("Your PIN must contain exactly six digits.");
    const {data,error}=await db.rpc("complete_member_profile",{p_display_name:displayName,p_phone:phone,p_pin:pin,p_referral_code:"",p_visitor_id:getVisitorUuid(),p_consent:true,p_website:""});
-   if(error)throw error;if(!data?.success)throw new Error("Your contact profile could not be created.");
-   activeLinkedMember=await getLinkedMember();if(!activeLinkedMember)throw new Error("Your profile was created but could not be loaded. Please reopen the session.");
+   if(error)throw error;if(!data?.success)throw new Error(data?.message||"Your contact profile could not be created.");
+   activeLinkedMember=await getLinkedMember();if(!activeLinkedMember)throw new Error("Your profile was created but could not be loaded. Please reopen the form.");
+  }
+  if(activeVcfMode==="create"){
+   if(!pendingCreateSession)throw new Error("Your session details expired. Please submit the create-session form again.");
+   await submitCreateSession(pendingCreateSession);
+   showVcfModalMessage("Your contact is linked and your session was created successfully.","success");
+   setTimeout(closeVcfModal,900);
+   return;
   }
   const {data,error}=await db.rpc("vcf_join_session_auth_v2",{p_share_code:activeVcfSession.shareCode,p_country:activeVcfSession.country,p_consent:true,p_member_id:activeLinkedMember.member_id});
   if(error)throw error;
@@ -429,8 +472,8 @@ $("vcfParticipationForm").addEventListener("submit",async e=>{
   if(data?.whatsapp_group_link){const link=document.createElement("a");link.href=data.whatsapp_group_link;link.target="_blank";link.rel="noopener noreferrer";link.textContent="OPEN WHATSAPP GROUP";$("vcfGroupLink").replaceChildren(link);$("vcfGroupLink").style.display="block";}
   $("vcfParticipationSubmit").style.display="none";
   await loadSessionLists();
- }catch(err){showVcfModalMessage(err.message||"Could not add your contact. Please try again.","error");}
- finally{submit.disabled=false;if(submit.style.display!=="none")submit.textContent=activeLinkedMember?"CONFIRM & UPLOAD CONTACT":"LINK CONTACT & UPLOAD";}
+ }catch(err){showVcfModalMessage(err.message||"Could not complete your request. Please try again.","error");}
+ finally{submit.disabled=false;if(submit.style.display!=="none")submit.textContent=activeVcfMode==="create"?"LINK CONTACT & CREATE SESSION":(activeLinkedMember?"CONFIRM & UPLOAD CONTACT":"LINK CONTACT & UPLOAD");}
 });
 
 async function verifyAdmin(){
